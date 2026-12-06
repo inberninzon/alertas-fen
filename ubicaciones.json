@@ -1,0 +1,98 @@
+[
+  {
+    "id": "tumbes",
+    "ciudad": "Tumbes",
+    "provincia": "Tumbes",
+    "departamento": "Tumbes",
+    "lat": -3.5669,
+    "lon": -80.4515
+  },
+  {
+    "id": "piura",
+    "ciudad": "Piura",
+    "provincia": "Piura",
+    "departamento": "Piura",
+    "lat": -5.1945,
+    "lon": -80.6328
+  },
+  {
+    "id": "sullana",
+    "ciudad": "Sullana",
+    "provincia": "Sullana",
+    "departamento": "Piura",
+    "lat": -4.9039,
+    "lon": -80.6853
+  },
+  {
+    "id": "talara",
+    "ciudad": "Talara",
+    "provincia": "Talara",
+    "departamento": "Piura",
+    "lat": -4.5772,
+    "lon": -81.2719
+  },
+  {
+    "id": "paita",
+    "ciudad": "Paita",
+    "provincia": "Paita",
+    "departamento": "Piura",
+    "lat": -5.0892,
+    "lon": -81.1144
+  },
+  {
+    "id": "chiclayo",
+    "ciudad": "Chiclayo",
+    "provincia": "Chiclayo",
+    "departamento": "Lambayeque",
+    "lat": -6.7714,
+    "lon": -79.8409
+  },
+  {
+    "id": "trujillo",
+    "ciudad": "Trujillo",
+    "provincia": "Trujillo",
+    "departamento": "La Libertad",
+    "lat": -8.1116,
+    "lon": -79.0287
+  },
+  {
+    "id": "pataz",
+    "ciudad": "Pataz",
+    "provincia": "Pataz",
+    "departamento": "La Libertad",
+    "lat": -8.0,
+    "lon": -77.5
+  },
+  {
+    "id": "chimbote",
+    "ciudad": "Chimbote",
+    "provincia": "Santa",
+    "departamento": "Ancash",
+    "lat": -9.0745,
+    "lon": -78.5936
+  },
+  {
+    "id": "huaraz",
+    "ciudad": "Huaraz",
+    "provincia": "Huaraz",
+    "departamento": "Ancash",
+    "lat": -9.5278,
+    "lon": -77.5278
+  },
+  {
+    "id": "cajamarca",
+    "ciudad": "Cajamarca",
+    "provincia": "Cajamarca",
+    "departamento": "Cajamarca",
+    "lat": -7.1638,
+    "lon": -78.5003
+  },
+  {
+    "id": "jaen",
+    "ciudad": "Jaén",
+    "provincia": "Jaen",
+    "departamento": "Cajamarca",
+    "lat": -5.7081,
+    "lon": -78.8077
+  }
+]

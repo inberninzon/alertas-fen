@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alertas FEN · Lluvias</title>
+<meta name="description" content="Avisos de lluvia de SENAMHI para ciudades del norte del Perú, actualizado a diario.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#0f172a; --muted:#5b6678; --line:#e2e7ee;
+  --head:#0b2540; --head-ink:#ffffff; --head-muted:#a9bed6; --accent:#2f80ed;
+  --n0:#94a3b8; --n1:#22a06b; --n2:#f5c400; --n3:#f07c00; --n4:#e01e1e;
+  --n2-ink:#3d3000;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1219; --card:#141c26; --ink:#e7edf5; --muted:#93a1b5; --line:#243142;
+    --head:#08111c; --head-ink:#ffffff; --head-muted:#8aa2bd; --accent:#5da0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1219; --card:#141c26; --ink:#e7edf5; --muted:#93a1b5; --line:#243142;
+  --head:#08111c; --head-ink:#ffffff; --head-muted:#8aa2bd; --accent:#5da0ff;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{background:var(--head);color:var(--head-ink);padding:28px 0 24px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--head-muted);font-weight:600}
+h1{margin:6px 0 4px;font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.01em}
+.sub{color:var(--head-muted);font-size:14px}
+.sub b{color:var(--head-ink);font-weight:600}
+main{padding:20px 0 40px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-4px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--c,var(--n0))}
+.kpi .v{font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.c b{display:block}
+td.c span{color:var(--muted);font-size:12px}
+.chip{display:inline-block;min-width:78px;text-align:center;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:#fff;background:var(--n0)}
+.chip.n1{background:var(--n1)} .chip.n2{background:var(--n2);color:var(--n2-ink)} .chip.n3{background:var(--n3)} .chip.n4{background:var(--n4)}
+.chip.n0{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+#mapa{height:440px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.avisos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.aviso{border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:5px solid var(--c,var(--n0))}
+.aviso .t{font-weight:600;font-size:14px;line-height:1.3}
+.aviso .m{color:var(--muted);font-size:12px;margin-top:4px}
+.aviso a{color:var(--accent);font-size:13px;text-decoration:none;font-weight:600}
+.aviso a:hover{text-decoration:underline}
+.alerta{background:#fff4e5;color:#7a4100;border:1px solid #f3c27a;border-radius:10px;padding:10px 14px;margin-top:16px;font-size:13px}
+.vacio{color:var(--muted);font-size:14px;padding:8px 0}
+footer{color:var(--muted);font-size:12px;padding:0 0 30px}
+footer a{color:var(--accent)}
+.sec{margin-top:16px}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  #mapa{height:340px}
+}
+@media (max-width:520px){
+  .chip{min-width:0;padding:3px 8px}
+  td,th{padding:8px 4px}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Monitoreo diario · Fuente SENAMHI</div>
+    <h1>Alertas FEN · Lluvias en el norte</h1>
+    <div class="sub" id="sub"></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="Resumen"></section>
+  <div id="errores"></div>
+  <section class="grid">
+    <div class="card">
+      <h2>Nivel de aviso por ciudad</h2>
+      <p class="hint">Nivel más alto de los avisos de lluvia vigentes de SENAMHI en cada ciudad.</p>
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Mapa de avisos</h2>
+      <p class="hint">Zonas de aviso de SENAMHI (amarillo, naranja, rojo) y ciudades monitoreadas.</p>
+      <div class="tabs" id="tabs" role="group" aria-label="Día"></div>
+      <div id="mapa" role="img" aria-label="Mapa de avisos"></div>
+      <div class="leyenda" id="leyenda"></div>
+    </div>
+  </section>
+  <section class="card sec">
+    <h2>Avisos de lluvia vigentes</h2>
+    <p class="hint">Avisos meteorológicos de SENAMHI considerados en el tablero. El detalle oficial está en cada enlace.</p>
+    <div class="avisos" id="avisos"></div>
+  </section>
+</main>
+<footer class="wrap">
+  Información pública de SENAMHI (<a id="fuente" href="https://www.senamhi.gob.pe/?p=aviso-meteorologico" target="_blank" rel="noopener">avisos meteorológicos</a>), procesada automáticamente dos veces al día. Ante cualquier diferencia prevalece el aviso oficial.
+  Niveles: verde, sin peligro especial · amarillo, peligro · naranja, peligro importante · rojo, peligro extremo.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const DATA = /*__DATOS__*/null;
+(function(){
+  if(!DATA){ document.getElementById('sub').textContent = 'Sin datos todavía.'; return; }
+  const $ = id => document.getElementById(id);
+  const css = getComputedStyle(document.documentElement);
+  const col = n => css.getPropertyValue('--n'+n).trim();
+  const NOM = n => DATA.niveles[String(n)].nombre;
+  const DIAS = ['dom','lun','mar','mié','jue','vie','sáb'];
+  const etiqueta = (f,i) => {
+    const d = new Date(f+'T12:00:00');
+    const base = ['Hoy','Mañana','Pasado'][i] || DIAS[d.getDay()];
+    return base + ' ' + String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0');
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // Encabezado
+  const act = new Date(DATA.actualizado);
+  $('sub').innerHTML = 'Actualizado <b>' + act.toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Lima'})
+    + ', ' + act.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'}) + '</b> (hora Lima) · '
+    + DATA.ciudades.length + ' ciudades monitoreadas';
+
+  // KPIs: nivel máximo de cada ciudad en los días mostrados
+  const maxCiudad = c => Math.max(...DATA.fechas.map(f => c.dias[f].nivel));
+  const cuenta = n => DATA.ciudades.filter(c => maxCiudad(c) === n).length;
+  const kpis = [
+    [cuenta(4), 'Ciudades en rojo', 4],
+    [cuenta(3), 'Ciudades en naranja', 3],
+    [cuenta(2), 'Ciudades en amarillo', 2],
+    [DATA.ciudades.filter(c => maxCiudad(c) <= 1).length, 'Sin aviso relevante', 1],
+  ];
+  $('kpis').innerHTML = kpis.map(([v,l,n]) =>
+    `<div class="kpi" style="--c:${col(n)}"><div class="v">${v}</div><div class="l">${l} · próximos ${DATA.fechas.length} días</div></div>`).join('');
+
+  if (DATA.errores && DATA.errores.length) {
+    $('errores').innerHTML = `<div class="alerta">No se pudo leer parte de la información de SENAMHI en esta actualización (${DATA.errores.length} incidencia(s)). Revisa el aviso oficial.</div>`;
+  }
+
+  // Tabla
+  $('thead').innerHTML = '<th>Ciudad</th>' + DATA.fechas.map((f,i) => `<th>${etiqueta(f,i)}</th>`).join('');
+  const orden = [...DATA.ciudades].sort((a,b) => maxCiudad(b) - maxCiudad(a)
+      || DATA.fechas.reduce((s,f)=>s+b.dias[f].nivel,0) - DATA.fechas.reduce((s,f)=>s+a.dias[f].nivel,0)
+      || a.ciudad.localeCompare(b.ciudad));
+  $('tbody').innerHTML = orden.map(c =>
+    `<tr><td class="c"><b>${esc(c.ciudad)}</b><span>${esc(c.departamento)}</span></td>` +
+    DATA.fechas.map(f => {
+      const d = c.dias[f];
+      const t = d.avisos.length ? 'Aviso N° ' + d.avisos.join(', ') : '';
+      return `<td><span class="chip n${d.nivel}" title="${t}">${NOM(d.nivel)}</span></td>`;
+    }).join('') + '</tr>').join('');
+
+  // Avisos
+  const avisos = [...DATA.avisos].sort((a,b) => b.nro - a.nro);
+  $('avisos').innerHTML = avisos.length ? avisos.map(a => {
+    const fi = a.inicio.split('-').reverse().slice(0,2).join('/'), ff = a.fin.split('-').reverse().slice(0,2).join('/');
+    return `<div class="aviso" style="--c:${col(a.nivel_max)}"><div class="t">${esc(a.titulo.charAt(0)+a.titulo.slice(1).toLowerCase())}</div>
+      <div class="m">Aviso N° ${a.nro} · ${a.estado} · del ${fi} al ${ff} · nivel máx. ${NOM(a.nivel_max).toLowerCase()}</div>
+      <a href="${esc(a.url)}" target="_blank" rel="noopener">Ver aviso oficial →</a></div>`;
+  }).join('') : '<div class="vacio">No hay avisos de lluvia vigentes en este momento.</div>';
+
+  // Leyenda
+  $('leyenda').innerHTML = [4,3,2,1].map(n => `<span><i style="background:${col(n)}"></i>${NOM(n)}</span>`).join('');
+
+  // Mapa
+  if (typeof L === 'undefined') { $('mapa').innerHTML = '<div class="vacio" style="padding:16px">No se pudo cargar el mapa.</div>'; return; }
+  const mapa = L.map('mapa', {scrollWheelZoom:false, attributionControl:true});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:12, attribution:'© OpenStreetMap · Avisos: SENAMHI'}).addTo(mapa);
+  const grupo = L.layerGroup().addTo(mapa);
+  mapa.fitBounds(L.latLngBounds(DATA.ciudades.map(c => [c.lat, c.lon])).pad(0.25));
+
+  function pintar(f){
+    grupo.clearLayers();
+    const polys = (DATA.poligonos[f] || []).slice().sort((a,b) => a.nivel - b.nivel);
+    polys.forEach(p => L.geoJSON(p.geom, {style:{color:col(p.nivel), weight:1, fillColor:col(p.nivel), fillOpacity:.35}, interactive:false}).addTo(grupo));
+    DATA.ciudades.forEach(c => {
+      const n = c.dias[f].nivel;
+      L.circleMarker([c.lat, c.lon], {radius:8, color:'#fff', weight:2, fillColor:col(n), fillOpacity:1})
+        .bindTooltip(`<b>${esc(c.ciudad)}</b><br>${NOM(n)}`, {direction:'top'}).addTo(grupo);
+    });
+    [...$('tabs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  }
+  $('tabs').innerHTML = DATA.fechas.map((f,i) => `<button type="button" data-f="${f}">${etiqueta(f,i)}</button>`).join('');
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pintar(b.dataset.f); });
+  pintar(DATA.fechas[0]);
+})();
+</script>
+</body>
+</html>

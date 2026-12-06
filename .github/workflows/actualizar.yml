@@ -1,0 +1,58 @@
+name: Actualizar alertas
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 06:00 hora Lima (con correo si hay naranja/rojo)
+    - cron: "0 23 * * *"   # 18:00 hora Lima (solo página)
+  workflow_dispatch:
+    inputs:
+      correo:
+        description: "Enviar correo si hay naranja/rojo"
+        type: boolean
+        default: false
+      forzar_correo:
+        description: "Enviar correo de prueba aunque no haya naranja/rojo"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Descargar avisos de SENAMHI y generar la página
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          PAGINA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          ARGS=""
+          if [ "${{ github.event.schedule }}" = "0 11 * * *" ] || [ "${{ inputs.correo }}" = "true" ]; then ARGS="--correo"; fi
+          if [ "${{ inputs.forzar_correo }}" = "true" ]; then ARGS="--forzar-correo"; fi
+          python scripts/actualizar.py $ARGS
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "alertas-fen-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+          else
+            git commit -m "Actualización $(TZ=America/Lima date '+%Y-%m-%d %H:%M')"
+            git push
+          fi
