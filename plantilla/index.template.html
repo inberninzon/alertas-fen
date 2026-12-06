@@ -70,6 +70,16 @@ td.c span{color:var(--muted);font-size:12px}
 footer{color:var(--muted);font-size:12px;padding:0 0 30px}
 footer a{color:var(--accent)}
 .sec{margin-top:16px}
+.mm{display:block;font-size:12px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mm b{color:var(--ink);font-weight:600}
+.ley{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ley table td{vertical-align:top;font-size:13px}
+.ley table td:first-child{white-space:nowrap;width:1%}
+.ley h3{font-size:14px;margin:0 0 8px}
+.ley p,.ley li{font-size:13px;color:var(--muted);margin:0 0 6px}
+.ley ul{padding-left:18px;margin:0}
+.ley b{color:var(--ink)}
+@media (max-width:900px){.ley{grid-template-columns:1fr}}
 @media (max-width:900px){
   .grid{grid-template-columns:1fr}
   .kpis{grid-template-columns:repeat(2,1fr)}
@@ -96,7 +106,7 @@ footer a{color:var(--accent)}
   <section class="grid">
     <div class="card">
       <h2>Nivel de aviso por ciudad</h2>
-      <p class="hint">Nivel más alto de los avisos de lluvia vigentes de SENAMHI en cada ciudad.</p>
+      <p class="hint">Color: nivel oficial del aviso de SENAMHI. Debajo: lluvia pronosticada en el día (mm) y su probabilidad, dato referencial.</p>
       <table>
         <thead><tr id="thead"></tr></thead>
         <tbody id="tbody"></tbody>
@@ -110,6 +120,35 @@ footer a{color:var(--accent)}
       <div class="leyenda" id="leyenda"></div>
     </div>
   </section>
+  <section class="card sec" id="leyenda-completa" aria-labelledby="ley-t">
+    <h2 id="ley-t">Cómo leer este tablero</h2>
+    <p class="hint">Los colores siguen la escala oficial de avisos meteorológicos de SENAMHI.</p>
+    <div class="ley">
+      <div>
+        <h3>Nivel del aviso (color)</h3>
+        <table>
+          <thead><tr><th>Nivel</th><th>Qué significa</th><th>Qué hacer</th></tr></thead>
+          <tbody id="ley-niveles"></tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Lluvia pronosticada (mm)</h3>
+        <ul>
+          <li><b>Qué es:</b> lluvia acumulada que se espera en el día, en milímetros. 1 mm equivale a 1 litro de agua por metro cuadrado.</li>
+          <li><b>Porcentaje:</b> probabilidad máxima de que llueva ese día.</li>
+          <li><b>Referencia general:</b> menos de 2 mm es lluvia ligera o llovizna; de 2 a 10 mm, moderada; de 10 a 30 mm, fuerte; más de 30 mm, muy fuerte. En la costa norte, donde casi no llueve, cantidades menores ya pueden causar aniegos.</li>
+          <li><b>Fuente:</b> modelo meteorológico internacional (Open-Meteo). Es <b>referencial y no oficial</b>: puede no coincidir con SENAMHI. Ante cualquier diferencia, <b>manda el color del aviso de SENAMHI</b>.</li>
+        </ul>
+        <h3 style="margin-top:14px">Otras claves</h3>
+        <ul>
+          <li><b>Celda de la tabla:</b> el nivel más alto que alcanza la ciudad ese día. Si se cruzan dos avisos, manda el mayor.</li>
+          <li><b>Tarjetas de arriba:</b> cada ciudad se cuenta por su peor nivel de los próximos 3 días.</li>
+          <li><b>Mapa:</b> las zonas coloreadas son las áreas del aviso de SENAMHI para el día elegido; los puntos son las ciudades monitoreadas.</li>
+          <li><b>Actualización:</b> automática a las 06:00 y a las 18:00, hora Lima.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
   <section class="card sec">
     <h2>Avisos de lluvia vigentes</h2>
     <p class="hint">Avisos meteorológicos de SENAMHI considerados en el tablero. El detalle oficial está en cada enlace.</p>
@@ -118,7 +157,7 @@ footer a{color:var(--accent)}
 </main>
 <footer class="wrap">
   Información pública de SENAMHI (<a id="fuente" href="https://www.senamhi.gob.pe/?p=aviso-meteorologico" target="_blank" rel="noopener">avisos meteorológicos</a>), procesada automáticamente dos veces al día. Ante cualquier diferencia prevalece el aviso oficial.
-  Niveles: verde, sin peligro especial · amarillo, peligro · naranja, peligro importante · rojo, peligro extremo.
+  Lluvia en mm: pronóstico referencial de <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), no oficial.
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -170,7 +209,8 @@ const DATA = /*__DATOS__*/null;
     DATA.fechas.map(f => {
       const d = c.dias[f];
       const t = d.avisos.length ? 'Aviso N° ' + d.avisos.join(', ') : '';
-      return `<td><span class="chip n${d.nivel}" title="${t}">${NOM(d.nivel)}</span></td>`;
+      const mm = d.mm == null ? '' : `<span class="mm"><b>${Math.round(d.mm)} mm</b>${d.prob == null ? '' : ' · ' + d.prob + '%'}</span>`;
+      return `<td><span class="chip n${d.nivel}" title="${t}">${NOM(d.nivel)}</span>${mm}</td>`;
     }).join('') + '</tr>').join('');
 
   // Avisos
@@ -181,6 +221,16 @@ const DATA = /*__DATOS__*/null;
       <div class="m">Aviso N° ${a.nro} · ${a.estado} · del ${fi} al ${ff} · nivel máx. ${NOM(a.nivel_max).toLowerCase()}</div>
       <a href="${esc(a.url)}" target="_blank" rel="noopener">Ver aviso oficial →</a></div>`;
   }).join('') : '<div class="vacio">No hay avisos de lluvia vigentes en este momento.</div>';
+
+  // Leyenda completa
+  const LEY = [
+    [4, 'Peligro extremo. Lluvia de gran magnitud; pueden ocurrir daños graves.', 'Actuar: seguir las indicaciones de las autoridades y activar los planes de contingencia.'],
+    [3, 'Peligro importante. Lluvia peligrosa e inusual; los daños son probables (aniegos, cortes de vías, activación de quebradas).', 'Prepararse: activar las medidas preventivas.'],
+    [2, 'Peligro. Lluvia peligrosa pero habitual en la zona; puede causar molestias puntuales.', 'Mantenerse atentos e informados.'],
+    [1, 'No se esperan lluvias peligrosas.', 'Operación normal.'],
+    [0, 'Ningún aviso de lluvia vigente cubre la ciudad.', 'Operación normal.'],
+  ];
+  $('ley-niveles').innerHTML = LEY.map(([n,a,b]) => `<tr><td><span class="chip n${n}">${NOM(n)}</span></td><td>${a}</td><td>${b}</td></tr>`).join('');
 
   // Leyenda
   $('leyenda').innerHTML = [4,3,2,1].map(n => `<span><i style="background:${col(n)}"></i>${NOM(n)}</span>`).join('');
@@ -199,7 +249,7 @@ const DATA = /*__DATOS__*/null;
     DATA.ciudades.forEach(c => {
       const n = c.dias[f].nivel;
       L.circleMarker([c.lat, c.lon], {radius:8, color:'#fff', weight:2, fillColor:col(n), fillOpacity:1})
-        .bindTooltip(`<b>${esc(c.ciudad)}</b><br>${NOM(n)}`, {direction:'top'}).addTo(grupo);
+        .bindTooltip(`<b>${esc(c.ciudad)}</b><br>${NOM(n)}${c.dias[f].mm == null ? '' : ' · ' + Math.round(c.dias[f].mm) + ' mm'}`, {direction:'top'}).addTo(grupo);
     });
     [...$('tabs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
   }

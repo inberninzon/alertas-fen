@@ -224,6 +224,28 @@ def nivel_num(txt):
     return int(m.group()) if m else 0
 
 
+# ---------------------------------------------------------------- pronóstico en mm (referencial)
+URL_PRONOSTICO = ("https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
+                  "&daily=precipitation_sum,precipitation_probability_max&timezone=America%2FLima&forecast_days={dias}")
+
+
+def pronostico_mm(ciudades, fechas):
+    """Lluvia acumulada pronosticada (mm/día) y probabilidad máxima (%) por ciudad. Fuente: Open-Meteo (no oficial)."""
+    url = URL_PRONOSTICO.format(lat=",".join(str(c["lat"]) for c in ciudades),
+                                lon=",".join(str(c["lon"]) for c in ciudades), dias=len(fechas) + 1)
+    datos = json.loads(descargar(url, timeout=60))
+    if isinstance(datos, dict):
+        datos = [datos]
+    salida = {}
+    for c, d in zip(ciudades, datos):
+        dia = d["daily"]
+        salida[c["id"]] = {
+            t: {"mm": mm, "prob": pr}
+            for t, mm, pr in zip(dia["time"], dia["precipitation_sum"], dia["precipitation_probability_max"])
+        }
+    return salida
+
+
 # ---------------------------------------------------------------- proceso
 def procesar():
     ciudades = json.loads((RAIZ / "ubicaciones.json").read_text(encoding="utf-8"))
@@ -274,6 +296,17 @@ def procesar():
                             celda["avisos"].append(av["nro"])
                 if n >= 2 and cruza_bbox(bb, BBOX_NORTE):
                     poligonos_mapa[f].append({"nivel": n, "aviso": av["nro"], "geom": simplificar(geom)})
+
+    # Pronóstico referencial en mm (si falla, el tablero sigue con los niveles de SENAMHI)
+    try:
+        pron = pronostico_mm(ciudades, fechas)
+        for c in ciudades:
+            for f in fechas:
+                p = pron.get(c["id"], {}).get(f, {})
+                resultado[c["id"]][f]["mm"] = p.get("mm")
+                resultado[c["id"]][f]["prob"] = p.get("prob")
+    except Exception as e:  # noqa: BLE001
+        errores.append(f"Pronóstico en mm no disponible: {e}")
 
     # Completar vigencia y descartar avisos ya vencidos
     vigentes = []
@@ -330,6 +363,12 @@ def criticas(salida, umbral=3):
     return filas
 
 
+def mm_txt(d):
+    if d.get("mm") is None:
+        return "s/d"
+    return f"{d['mm']:.0f} mm" + (f" ({d['prob']}%)" if d.get("prob") is not None else "")
+
+
 def enviar_correo(salida, forzar=False):
     filas = criticas(salida)
     if not filas and not forzar:
@@ -358,20 +397,25 @@ def enviar_correo(salida, forzar=False):
         f"<td style='padding:6px 10px;border-bottom:1px solid #e5e7eb'>{fmt(f)}</td>"
         f"<td style='padding:6px 10px;border-bottom:1px solid #e5e7eb'><span style='background:{NIVELES[d['nivel']][1]};"
         f"color:#fff;border-radius:4px;padding:2px 8px;font-weight:600'>{NIVELES[d['nivel']][0]}</span></td>"
+        f"<td style='padding:6px 10px;border-bottom:1px solid #e5e7eb'>{mm_txt(d)}</td>"
         f"<td style='padding:6px 10px;border-bottom:1px solid #e5e7eb;color:#475569'>"
         f"{'; '.join('N° %s %s' % (n, titulos.get(n, '')) for n in d['avisos'])}</td></tr>"
         for c, f, d in filas
-    ) or "<tr><td colspan=4 style='padding:8px'>Sin ciudades en naranja o rojo (correo de prueba).</td></tr>"
+    ) or "<tr><td colspan=5 style='padding:8px'>Sin ciudades en naranja o rojo (correo de prueba).</td></tr>"
 
     html = f"""<div style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:720px">
 <h2 style="margin:0 0 4px">Alertas FEN · Lluvias en el norte</h2>
 <p style="margin:0 0 14px;color:#475569">Actualizado {salida['actualizado'].replace('T', ' ')} (hora Lima). Fuente: SENAMHI.</p>
 <table style="border-collapse:collapse;width:100%;font-size:14px">
 <tr style="background:#f1f5f9;text-align:left"><th style="padding:6px 10px">Ciudad</th><th style="padding:6px 10px">Día</th>
-<th style="padding:6px 10px">Nivel</th><th style="padding:6px 10px">Aviso SENAMHI</th></tr>{filas_html}</table>
+<th style="padding:6px 10px">Nivel SENAMHI</th><th style="padding:6px 10px">Lluvia pronosticada*</th>
+<th style="padding:6px 10px">Aviso SENAMHI</th></tr>{filas_html}</table>
+<p style="margin-top:10px;font-size:12px;color:#64748b">Naranja = peligro importante, prepararse y activar medidas preventivas. Rojo = peligro extremo, actuar y seguir las indicaciones de las autoridades.<br>
+* Lluvia acumulada pronosticada en el día (mm) y probabilidad máxima. Dato referencial de Open-Meteo, no oficial; prevalece el aviso de SENAMHI.</p>
 {f'<p style="margin-top:16px"><a href="{url}">Ver el tablero completo</a></p>' if url else ''}
 </div>"""
-    texto = "\n".join(f"- {c['ciudad']} ({c['departamento']}) {fmt(f)}: {NIVELES[d['nivel']][0]}" for c, f, d in filas)
+    texto = "\n".join(f"- {c['ciudad']} ({c['departamento']}) {fmt(f)}: {NIVELES[d['nivel']][0]} · {mm_txt(d)}"
+                      for c, f, d in filas)
 
     msg = EmailMessage()
     msg["Subject"] = asunto
@@ -405,7 +449,7 @@ def main():
     print(f"Actualizado {salida['actualizado']} · avisos de lluvia: {len(salida['avisos'])}")
     for c in salida["ciudades"]:
         print(f"  {c['ciudad']:<10} " + "  ".join(
-            f"{f[5:]}:{NIVELES[c['dias'][f]['nivel']][0]:<9}" for f in salida["fechas"]))
+            f"{f[5:]}:{NIVELES[c['dias'][f]['nivel']][0]:<9}{mm_txt(c['dias'][f]):>12}" for f in salida["fechas"]))
     for e in salida["errores"]:
         print("  ERROR:", e)
 

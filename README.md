@@ -13,8 +13,9 @@ Tablero público con los **avisos de lluvia de SENAMHI** para ciudades del norte
    - amarillo: peligro
    - naranja: peligro importante
    - rojo: peligro extremo
-5. Genera `index.html`, `data/alertas.json` y una copia diaria en `data/historico/`.
-6. GitHub Actions lo corre a las **06:00** y a las **18:00** (hora Lima) y GitHub Pages publica la página.
+5. Suma la lluvia pronosticada en el día (mm y probabilidad) para cada ciudad, desde [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Es un dato referencial y no oficial: ante cualquier diferencia prevalece el aviso de SENAMHI.
+6. Genera `index.html`, `data/alertas.json` y una copia diaria en `data/historico/`.
+7. GitHub Actions lo corre a las **06:00** y a las **18:00** (hora Lima) y GitHub Pages publica la página.
 
 Si SENAMHI no responde, el proceso termina con error y la página conserva la última versión buena.
 
