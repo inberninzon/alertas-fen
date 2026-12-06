@@ -6,14 +6,15 @@ Tablero público con los **avisos de lluvia de SENAMHI** para ciudades del norte
 
 ## Cómo funciona
 1. `scripts/actualizar.py` lee la lista de avisos meteorológicos de SENAMHI y se queda con los avisos vigentes y emitidos de lluvia (precipitaciones y lluvia).
-2. Por cada aviso descarga los polígonos de cada día desde el GeoServer público de SENAMHI (`idesep.senamhi.gob.pe`).
-3. Cruza esos polígonos con las ciudades de `ubicaciones.json` y toma el nivel más alto por ciudad y día:
+2. Si la web de SENAMHI no responde (bloquea IPs de fuera del Perú, como las de GitHub), recorre los números de aviso directamente en el GeoServer público.
+3. Por cada aviso descarga los polígonos de cada día desde el GeoServer público de SENAMHI (`idesep.senamhi.gob.pe`).
+4. Cruza esos polígonos con las ciudades de `ubicaciones.json` y toma el nivel más alto por ciudad y día:
    - verde: sin peligro especial
    - amarillo: peligro
    - naranja: peligro importante
    - rojo: peligro extremo
-4. Genera `index.html`, `data/alertas.json` y una copia diaria en `data/historico/`.
-5. GitHub Actions lo corre a las **06:00** y a las **18:00** (hora Lima) y GitHub Pages publica la página.
+5. Genera `index.html`, `data/alertas.json` y una copia diaria en `data/historico/`.
+6. GitHub Actions lo corre a las **06:00** y a las **18:00** (hora Lima) y GitHub Pages publica la página.
 
 Si SENAMHI no responde, el proceso termina con error y la página conserva la última versión buena.
 

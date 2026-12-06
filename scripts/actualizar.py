@@ -69,12 +69,74 @@ def descargar(url, intentos=3, timeout=90):
     raise RuntimeError(f"No se pudo descargar {url[:90]}…: {ultimo}")
 
 
-def leer_avisos():
-    html = descargar(URL_LISTA)
+URL_LISTA_CORTA = "https://www.senamhi.gob.pe/?p=aviso-meteorologico"
+# Códigos de fenómeno (cod_fen) del GeoServer: 1 precipitaciones costa norte/sierra, 2 lluvia en la selva, 3 llovizna
+FEN_LLUVIA = {"1": "Precipitaciones en la costa norte y sierra", "2": "Lluvia en la selva"}
+FEN_LLOVIZNA = {"3": "Llovizna"}
+URL_SONDEO = ("https://idesep.senamhi.gob.pe/geoserver/g_aviso/ows?service=WFS&version=1.0.0&request=GetFeature"
+              "&typeName=g_aviso:view_aviso&outputFormat=application/json&maxFeatures=1&propertyName=nro_aviso,cod_fen,"
+              "fecha_emi,fech_ini,fech_fin&viewparams=qry:{nro}_1_{anio}")
+
+
+def leer_avisos(previo):
+    """Devuelve (avisos, modo). Primero intenta la web de SENAMHI (trae títulos); si no responde
+    (bloquea IPs fuera del Perú), recorre los números de aviso directamente en el GeoServer."""
+    try:
+        return leer_avisos_web(), "web"
+    except Exception as e:  # noqa: BLE001
+        print(f"Web de SENAMHI no disponible ({e}); se usa el GeoServer.")
+        return leer_avisos_geoserver(previo), "geoserver"
+
+
+def leer_avisos_geoserver(previo):
+    hoy = dt.datetime.now(LIMA)
+    anio = hoy.year
+    base = previo.get("ultimo_nro") if previo.get("anio") == anio else None
+    fenes = dict(FEN_LLUVIA, **(FEN_LLOVIZNA if INCLUIR_LLOVIZNA else {}))
+
+    def sondear(n):
+        d = json.loads(descargar(URL_SONDEO.format(nro=n, anio=anio), intentos=2, timeout=60))
+        f = d.get("features") or []
+        return f[0]["properties"] if f else None
+
+    if base is None:  # sin referencia: búsqueda del último número publicado
+        lo, hi = 0, 1500
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if sondear(mid):
+                lo = mid
+            else:
+                hi = mid - 1
+        base = lo
+    hallados, vacios, n = {}, 0, max(1, base - 15)
+    while vacios < 6:
+        pr = sondear(n)
+        if pr:
+            hallados[n] = pr
+            vacios = 0
+        elif n > base:
+            vacios += 1
+        n += 1
+    avisos = []
+    for nro, pr in sorted(hallados.items()):
+        if str(pr.get("cod_fen")) not in fenes:
+            continue
+        emi = str(pr.get("fecha_emi", ""))[:10]
+        avisos.append({
+            "id": "", "anio": anio, "nro": nro, "titulo": fenes[str(pr["cod_fen"])].upper(),
+            "estado": "Emitido", "emision": emi, "inicio": fecha_lima(pr["fech_ini"]), "fin": "",
+            "nivel_max": 0, "url": URL_LISTA_CORTA, "_ultimo": max(hallados),
+        })
+    return avisos
+
+
+def leer_avisos_web():
+    html = descargar(URL_LISTA, intentos=1, timeout=25)
     m = re.search(r"AVMET_FILAS\s*=\s*(\[.*?\]);", html, re.S)
     if not m:
         raise RuntimeError("No se encontró AVMET_FILAS en la página de avisos de SENAMHI (¿cambió la página?)")
     filas = json.loads(m.group(1))
+    ultimo = max((int(f[4]) for f in filas if str(f[2]) == str(dt.datetime.now(LIMA).year)), default=0)
     avisos = []
     for f in filas:
         flag, id_, anio, titulo, nro, emision, inicio, fin, horas, nivel = f[:10]
@@ -87,7 +149,7 @@ def leer_avisos():
             "id": str(id_), "anio": int(anio), "nro": int(nro), "titulo": titulo.strip(),
             "estado": "Vigente" if flag == "v" else "Emitido",
             "emision": emision, "inicio": inicio, "fin": fin, "nivel_max": int(nivel),
-            "url": URL_AVISO.format(anio=anio, id=id_),
+            "url": URL_AVISO.format(anio=anio, id=id_), "_ultimo": ultimo,
         })
     return avisos
 
@@ -168,7 +230,12 @@ def procesar():
     hoy = dt.datetime.now(LIMA).date()
     fechas = [(hoy + dt.timedelta(days=i)).isoformat() for i in range(DIAS_A_MOSTRAR)]
 
-    avisos = leer_avisos()
+    try:
+        previo = json.loads((RAIZ / "data" / "alertas.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        previo = {}
+    avisos, modo = leer_avisos(previo)
+    ultimo_nro = max([a.get("_ultimo", 0) for a in avisos] + [previo.get("ultimo_nro", 0) if previo.get("anio") == hoy.year else 0])
     errores = []
     # resultado[ciudad_id][fecha] = {"nivel": n, "avisos": [nro, ...]}
     resultado = {c["id"]: {f: {"nivel": 0, "avisos": []} for f in fechas} for c in ciudades}
@@ -192,9 +259,11 @@ def procesar():
                 if not geom:
                     continue
                 f = fecha_lima(pr["fech_ini"])
+                n = nivel_num(pr.get("nivel"))
+                av["_fin"] = max(av.get("_fin", ""), fecha_lima(pr["fech_fin"]))
+                av["_nivel"] = max(av.get("_nivel", 0), n)
                 if f not in poligonos_mapa:
                     continue
-                n = nivel_num(pr.get("nivel"))
                 bb = bbox_de(geom)
                 for c in ciudades:
                     if bb[0] <= c["lon"] <= bb[2] and bb[1] <= c["lat"] <= bb[3] and contiene(geom, c["lon"], c["lat"]):
@@ -206,13 +275,29 @@ def procesar():
                 if n >= 2 and cruza_bbox(bb, BBOX_NORTE):
                     poligonos_mapa[f].append({"nivel": n, "aviso": av["nro"], "geom": simplificar(geom)})
 
+    # Completar vigencia y descartar avisos ya vencidos
+    vigentes = []
+    for av in avisos:
+        if modo == "geoserver":
+            av["fin"] = av.get("_fin", "")
+            av["nivel_max"] = av.get("_nivel", 0)
+        if av.get("mapas", 0) and av["fin"] and av["fin"] < hoy.isoformat():
+            continue
+        if modo == "geoserver":
+            av["estado"] = "Vigente" if av["inicio"] <= hoy.isoformat() <= av["fin"] else "Emitido"
+        vigentes.append({k: v for k, v in av.items() if not k.startswith("_")})
+    avisos = vigentes
+
     ahora = dt.datetime.now(LIMA)
     salida = {
+        "anio": hoy.year,
+        "ultimo_nro": ultimo_nro,
+        "modo": modo,
         "actualizado": ahora.isoformat(timespec="minutes"),
         "fechas": fechas,
         "niveles": {str(k): {"nombre": v[0], "color": v[1]} for k, v in NIVELES.items()},
         "ciudades": [dict(c, dias=resultado[c["id"]]) for c in ciudades],
-        "avisos": [{k: v for k, v in a.items()} for a in avisos],
+        "avisos": avisos,
         "poligonos": poligonos_mapa,
         "errores": errores,
         "fuente": URL_LISTA,
