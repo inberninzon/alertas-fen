@@ -35,6 +35,14 @@ header{background:var(--head);color:var(--head-ink);padding:28px 0 24px}
 h1{margin:6px 0 4px;font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.01em}
 .sub{color:var(--head-muted);font-size:14px}
 .sub b{color:var(--head-ink);font-weight:600}
+.acciones{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn-wa{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;
+  background:#25d366;color:#08311a;display:inline-flex;align-items:center;gap:8px}
+.btn-wa:hover{filter:brightness(1.06)}
+.btn-wa:focus-visible{outline:3px solid #ffffff;outline-offset:2px}
+.btn-wa.ok{background:#ffffff;color:#0b2540}
+.wa-manual{display:none;width:100%;margin-top:10px;min-height:180px;font:13px/1.4 ui-monospace,Menlo,monospace;border-radius:8px;padding:10px;border:0}
+@media (max-width:520px){.btn-wa{width:100%;justify-content:center}.mm{white-space:normal;font-size:11px}.mm .p{display:block}td.c b{font-size:14px}}
 main{padding:20px 0 40px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-4px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--c,var(--n0))}
@@ -98,6 +106,10 @@ footer a{color:var(--accent)}
     <div class="eyebrow">Monitoreo diario · Fuente SENAMHI</div>
     <h1>Alertas FEN · Lluvias en el norte</h1>
     <div class="sub" id="sub"></div>
+    <div class="acciones">
+      <button type="button" class="btn-wa" id="btn-wa" aria-live="polite">📋 Copiar para WhatsApp</button>
+    </div>
+    <textarea class="wa-manual" id="wa-manual" readonly aria-label="Texto para copiar"></textarea>
   </div>
 </header>
 <main class="wrap">
@@ -209,7 +221,7 @@ const DATA = /*__DATOS__*/null;
     DATA.fechas.map(f => {
       const d = c.dias[f];
       const t = d.avisos.length ? 'Aviso N° ' + d.avisos.join(', ') : '';
-      const mm = d.mm == null ? '' : `<span class="mm"><b>${Math.round(d.mm)} mm</b>${d.prob == null ? '' : ' · ' + d.prob + '%'}</span>`;
+      const mm = d.mm == null ? '' : `<span class="mm"><b>${Math.round(d.mm)} mm</b>${d.prob == null ? '' : '<span class="p"> · ' + d.prob + '%</span>'}</span>`;
       return `<td><span class="chip n${d.nivel}" title="${t}">${NOM(d.nivel)}</span>${mm}</td>`;
     }).join('') + '</tr>').join('');
 
@@ -221,6 +233,49 @@ const DATA = /*__DATOS__*/null;
       <div class="m">Aviso N° ${a.nro} · ${a.estado} · del ${fi} al ${ff} · nivel máx. ${NOM(a.nivel_max).toLowerCase()}</div>
       <a href="${esc(a.url)}" target="_blank" rel="noopener">Ver aviso oficial →</a></div>`;
   }).join('') : '<div class="vacio">No hay avisos de lluvia vigentes en este momento.</div>';
+
+  // Texto para WhatsApp
+  const EMO = {4:'🔴', 3:'🟠', 2:'🟡'};
+  function textoWhatsApp(){
+    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : 'https://inberninzon.github.io/alertas-fen/';
+    const fAct = act.toLocaleDateString('es-PE',{weekday:'short',day:'2-digit',month:'2-digit',timeZone:'America/Lima'}).replace(',', '').replace('.', '');
+    const hAct = act.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Lima'});
+    const L = ['*🌧️ Alertas FEN · Lluvias en el norte*', `_Actualizado ${fAct}, ${hAct} (hora Lima)_`];
+    DATA.fechas.forEach((f,i) => {
+      const d = new Date(f+'T12:00:00');
+      const titulo = ['Hoy','Mañana','Pasado'][i] || '';
+      L.push('', `*${titulo} ${DIAS[d.getDay()]} ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}*`.replace('* ', '*'));
+      const porNombre = [...DATA.ciudades].sort((a,b) => a.ciudad.localeCompare(b.ciudad,'es'));
+      [4,3,2].forEach(n => {
+        const cs = porNombre.filter(c => c.dias[f].nivel === n);
+        if (cs.length) L.push(`${EMO[n]} *${NOM(n)}:* ` + cs.map(c => c.ciudad + (c.dias[f].mm == null ? '' : ` (${Math.round(c.dias[f].mm)} mm)`)).join(', '));
+      });
+      const sin = porNombre.filter(c => c.dias[f].nivel <= 1);
+      if (sin.length) L.push('🟢 Sin alerta: ' + sin.map(c => c.ciudad).join(', '));
+    });
+    L.push('', '🔴 Rojo: actuar · 🟠 Naranja: prepararse · 🟡 Amarillo: atentos',
+      '_Nivel: aviso oficial SENAMHI. mm: pronóstico referencial (Open-Meteo)._', '🔗 ' + url);
+    return L.join('\n');
+  }
+  window.textoWhatsApp = textoWhatsApp;
+  async function copiar(t){
+    try { await navigator.clipboard.writeText(t); return true; } catch(e) {}
+    try {
+      const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch(e) { return false; }
+  }
+  $('btn-wa').addEventListener('click', async () => {
+    const t = textoWhatsApp(), b = $('btn-wa');
+    if (await copiar(t)) {
+      b.textContent = '✓ Copiado'; b.classList.add('ok');
+      setTimeout(() => { b.textContent = '📋 Copiar para WhatsApp'; b.classList.remove('ok'); }, 2000);
+    } else {
+      const m = $('wa-manual'); m.value = t; m.style.display = 'block'; m.focus(); m.select();
+      b.textContent = 'Copia el texto de abajo';
+    }
+  });
 
   // Leyenda completa
   const LEY = [
