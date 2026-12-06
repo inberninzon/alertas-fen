@@ -1,0 +1,10 @@
+name: Diagnostico
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://www.senamhi.gob.pe/" "https://idesep.senamhi.gob.pe/geoserver/g_aviso/ows?service=WFS&version=1.0.0&request=GetCapabilities" "https://idesep.senamhi.gob.pe/geoserver/g_aviso/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=g_aviso:view_aviso&outputFormat=application/json&viewparams=qry:501_1_2026&maxFeatures=1"; do
+            echo "== $u"; curl -s -o /tmp/o -m 40 -w "code=%{http_code} bytes=%{size_download} t=%{time_total}\n" "$u" || echo FALLO; done
+          curl -s -m 40 "https://idesep.senamhi.gob.pe/geoserver/g_aviso/ows?service=WFS&version=1.0.0&request=GetCapabilities" | grep -o '<Name>[^<]*</Name>' | head -40
