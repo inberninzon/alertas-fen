@@ -190,7 +190,7 @@ const DATA = /*__DATOS__*/null;
   const mapa = L.map('mapa', {scrollWheelZoom:false, attributionControl:true});
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:12, attribution:'© OpenStreetMap · Avisos: SENAMHI'}).addTo(mapa);
   const grupo = L.layerGroup().addTo(mapa);
-  mapa.fitBounds(L.latLngBounds(DATA.ciudades.map(c => [c.lat, c.lon])).pad(0.25));
+  mapa.fitBounds(L.latLngBounds(DATA.ciudades.map(c => [c.lat, c.lon])).pad(0.08));
 
   function pintar(f){
     grupo.clearLayers();
