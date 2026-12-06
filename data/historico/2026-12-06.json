@@ -1,8 +1,8 @@
 {
  "anio": 2026,
  "ultimo_nro": 505,
- "modo": "web",
- "actualizado": "2026-12-06T17:20-05:00",
+ "modo": "geoserver",
+ "actualizado": "2026-12-06T17:22-05:00",
  "fechas": [
   "2026-12-06",
   "2026-12-07",
@@ -342,7 +342,7 @@
  ],
  "avisos": [
   {
-   "id": "29432",
+   "id": "",
    "anio": 2026,
    "nro": 501,
    "titulo": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
@@ -351,7 +351,7 @@
    "inicio": "2026-12-06",
    "fin": "2026-12-08",
    "nivel_max": 4,
-   "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29432&c=00&d=SENA",
+   "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico",
    "mapas": 3
   }
  ],
