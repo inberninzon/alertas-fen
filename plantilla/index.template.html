@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alertas FEN · Lluvias</title>
-<meta name="description" content="Avisos de lluvia de SENAMHI para ciudades del norte del Perú, actualizado a diario.">
+<title>Alertas FEN · Norte</title>
+<meta name="description" content="Avisos de lluvia y de activación de quebradas de SENAMHI para ciudades del norte del Perú, actualizado a diario.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{
@@ -78,6 +78,14 @@ td.c span{color:var(--muted);font-size:12px}
 footer{color:var(--muted);font-size:12px;padding:0 0 30px}
 footer a{color:var(--accent)}
 .sec{margin-top:16px}
+.qcount{display:inline-flex;gap:6px;flex-wrap:wrap}
+.qcount span{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;color:#fff;font-variant-numeric:tabular-nums}
+.qcount .q4{background:var(--n4)} .qcount .q3{background:var(--n3)} .qcount .q2{background:var(--n2);color:var(--n2-ink)}
+.qcount .q0{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:600}
+.dist{color:var(--muted);font-size:12px}
+.estado-q{font-size:13px;margin:0 0 12px;color:var(--muted)}
+.estado-q b{color:var(--ink)}
+@media (max-width:640px){.hide-sm{display:none}}
 .mm{display:block;font-size:12px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mm b{color:var(--ink);font-weight:600}
 .ley{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -104,7 +112,7 @@ footer a{color:var(--accent)}
 <header>
   <div class="wrap">
     <div class="eyebrow">Monitoreo diario · Fuente SENAMHI</div>
-    <h1>Alertas FEN · Lluvias en el norte</h1>
+    <h1>Alertas FEN · Lluvias y quebradas en el norte</h1>
     <div class="sub" id="sub"></div>
     <div class="acciones">
       <button type="button" class="btn-wa" id="btn-wa" aria-live="polite">📋 Copiar para WhatsApp</button>
@@ -126,11 +134,20 @@ footer a{color:var(--accent)}
     </div>
     <div class="card">
       <h2>Mapa de avisos</h2>
-      <p class="hint">Zonas de aviso de SENAMHI (amarillo, naranja, rojo) y ciudades monitoreadas.</p>
+      <p class="hint">Avisos de lluvia por día y quebradas con aviso para hoy.</p>
       <div class="tabs" id="tabs" role="group" aria-label="Día"></div>
       <div id="mapa" role="img" aria-label="Mapa de avisos"></div>
       <div class="leyenda" id="leyenda"></div>
     </div>
+  </section>
+  <section class="card sec" id="quebradas" aria-labelledby="q-t">
+    <h2 id="q-t">Activación de quebradas · próximas 24 horas</h2>
+    <p class="hint">Aviso de SENAMHI ante posible activación de quebradas (huaicos, flujos de lodo y detritos) por las lluvias pronosticadas.</p>
+    <p class="estado-q" id="q-estado"></p>
+    <table>
+      <thead><tr><th>Ciudad</th><th>Nivel cerca</th><th class="hide-sm">Quebradas cerca</th><th>En la provincia</th><th class="hide-sm">Distritos cercanos</th></tr></thead>
+      <tbody id="q-tbody"></tbody>
+    </table>
   </section>
   <section class="card sec" id="leyenda-completa" aria-labelledby="ley-t">
     <h2 id="ley-t">Cómo leer este tablero</h2>
@@ -151,11 +168,13 @@ footer a{color:var(--accent)}
           <li><b>Referencia general:</b> menos de 2 mm es lluvia ligera o llovizna; de 2 a 10 mm, moderada; de 10 a 30 mm, fuerte; más de 30 mm, muy fuerte. En la costa norte, donde casi no llueve, cantidades menores ya pueden causar aniegos.</li>
           <li><b>Fuente:</b> modelo meteorológico internacional (Open-Meteo). Es <b>referencial y no oficial</b>: puede no coincidir con SENAMHI. Ante cualquier diferencia, <b>manda el color del aviso de SENAMHI</b>.</li>
         </ul>
+        <h3 style="margin-top:14px">Activación de quebradas</h3>
+        <ul id="ley-q"></ul>
         <h3 style="margin-top:14px">Otras claves</h3>
         <ul>
           <li><b>Celda de la tabla:</b> el nivel más alto que alcanza la ciudad ese día. Si se cruzan dos avisos, manda el mayor.</li>
           <li><b>Tarjetas de arriba:</b> cada ciudad se cuenta por su peor nivel de los próximos 3 días.</li>
-          <li><b>Mapa:</b> las zonas coloreadas son las áreas del aviso de SENAMHI para el día elegido; los puntos son las ciudades monitoreadas.</li>
+          <li><b>Mapa:</b> en los días, las zonas coloreadas son las áreas del aviso de lluvia de SENAMHI y los puntos grandes son las ciudades. En «Quebradas hoy», los puntos pequeños son las quebradas con aviso y cada ciudad toma el color de su nivel de quebradas.</li>
           <li><b>Actualización:</b> automática a las 06:00 y a las 18:00, hora Lima.</li>
         </ul>
       </div>
@@ -234,13 +253,45 @@ const DATA = /*__DATOS__*/null;
       <a href="${esc(a.url)}" target="_blank" rel="noopener">Ver aviso oficial →</a></div>`;
   }).join('') : '<div class="vacio">No hay avisos de lluvia vigentes en este momento.</div>';
 
+  // Quebradas
+  const QB = DATA.quebradas;
+  const qOrden = QB ? [...DATA.ciudades].sort((a,b) => {
+    const qa = QB.ciudades[a.id], qb = QB.ciudades[b.id];
+    const sp = q => q.provincia['4']*100 + q.provincia['3']*10 + q.provincia['2'];
+    return qb.nivel - qa.nivel || sp(qb) - sp(qa) || a.ciudad.localeCompare(b.ciudad,'es');
+  }) : [];
+  if (!QB) {
+    $('q-estado').innerHTML = 'No se pudo leer el aviso de quebradas en esta actualización. Revisa el <a href="https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada" target="_blank" rel="noopener">aviso oficial</a>.';
+  } else {
+    const fq = QB.fecha ? QB.fecha.split('-').reverse().join('/') : '';
+    $('q-estado').innerHTML = QB.vigente
+      ? `Aviso del <b>${fq}</b>. «Nivel cerca» = el nivel más alto entre las quebradas a ${QB.radio_km} km o menos del centro de la ciudad. <a href="${esc(QB.url)}" target="_blank" rel="noopener">Ver aviso oficial →</a>`
+      : `No hay aviso de quebradas vigente para hoy${fq ? ' (el último es del ' + fq + ')' : ''}. <a href="${esc(QB.url)}" target="_blank" rel="noopener">Ver aviso oficial →</a>`;
+    $('q-tbody').innerHTML = qOrden.map(c => {
+      const q = QB.ciudades[c.id], pv = q.provincia;
+      const cnt = ['4','3','2'].filter(k => pv[k]).map(k => `<span class="q${k}" title="${NOM(+k)}">${pv[k]}</span>`).join('') || '<span class="q0">0</span>';
+      return `<tr><td class="c"><b>${esc(c.ciudad)}</b><span>${esc(c.departamento)}</span></td>
+        <td><span class="chip n${q.nivel}">${NOM(q.nivel)}</span></td>
+        <td class="hide-sm">${q.cerca}</td>
+        <td><span class="qcount">${cnt}</span></td>
+        <td class="hide-sm dist">${esc(q.distritos.slice(0,4).join(', '))}${q.distritos.length > 4 ? '…' : ''}</td></tr>`;
+    }).join('');
+  }
+  const leyQ = [
+    `<li><b>Qué es:</b> aviso de SENAMHI para las <b>próximas 24 horas</b> sobre quebradas que podrían activarse (huaicos, flujos de lodo y detritos) por las lluvias pronosticadas. Los colores siguen la misma escala que la lluvia.</li>`,
+    `<li><b>Nivel cerca:</b> el nivel más alto entre las quebradas con aviso a ${QB ? QB.radio_km : 10} km o menos del centro de la ciudad. «Sin aviso» quiere decir que no hay quebradas con aviso en ese radio.</li>`,
+    `<li><b>En la provincia:</b> cuántas quebradas con aviso hay en toda la provincia, por color (rojo, naranja, amarillo). Sirve para ver el riesgo en los alrededores aunque el centro de la ciudad esté libre.</li>`,
+  ];
+  if (QB && QB.textos) ['4','3','2'].forEach(k => { const t = QB.textos[k]; if (t) leyQ.push(`<li><span class="chip n${k}" style="min-width:0">${NOM(+k)}</span> ${esc(t.recomendacion)}</li>`); });
+  $('ley-q').innerHTML = leyQ.join('');
+
   // Texto para WhatsApp
   const EMO = {4:'🔴', 3:'🟠', 2:'🟡'};
   function textoWhatsApp(){
     const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : 'https://inberninzon.github.io/alertas-fen/';
     const fAct = act.toLocaleDateString('es-PE',{weekday:'short',day:'2-digit',month:'2-digit',timeZone:'America/Lima'}).replace(',', '').replace('.', '');
     const hAct = act.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Lima'});
-    const L = ['*🌧️ Alertas FEN · Lluvias en el norte*', `_Actualizado ${fAct}, ${hAct} (hora Lima)_`];
+    const L = ['*🌧️ Alertas FEN · Lluvias y quebradas en el norte*', `_Actualizado ${fAct}, ${hAct} (hora Lima)_`];
     DATA.fechas.forEach((f,i) => {
       const d = new Date(f+'T12:00:00');
       const titulo = ['Hoy','Mañana','Pasado'][i] || '';
@@ -253,8 +304,19 @@ const DATA = /*__DATOS__*/null;
       const sin = porNombre.filter(c => c.dias[f].nivel <= 1);
       if (sin.length) L.push('🟢 Sin alerta: ' + sin.map(c => c.ciudad).join(', '));
     });
+    if (QB && QB.vigente) {
+      L.push('', `*⛰️ Quebradas (próximas 24 h)*`);
+      [4,3,2].forEach(n => {
+        const cs = DATA.ciudades.filter(c => QB.ciudades[c.id].nivel === n).sort((a,b) => a.ciudad.localeCompare(b.ciudad,'es'));
+        if (cs.length) L.push(`${EMO[n]} *${NOM(n)}:* ` + cs.map(c => c.ciudad).join(', '));
+      });
+      const sinQ = DATA.ciudades.filter(c => QB.ciudades[c.id].nivel < 2).sort((a,b) => a.ciudad.localeCompare(b.ciudad,'es'));
+      if (sinQ.length) L.push(`🟢 Sin quebradas a ≤${QB.radio_km} km: ` + sinQ.map(c => c.ciudad).join(', '));
+    } else if (QB) {
+      L.push('', '*⛰️ Quebradas:* sin aviso vigente para hoy');
+    }
     L.push('', '🔴 Rojo: actuar · 🟠 Naranja: prepararse · 🟡 Amarillo: atentos',
-      '_Nivel: aviso oficial SENAMHI. mm: pronóstico referencial (Open-Meteo)._', '🔗 ' + url);
+      '_Niveles: avisos oficiales SENAMHI. mm: pronóstico referencial (Open-Meteo)._', '🔗 ' + url);
     return L.join('\n');
   }
   window.textoWhatsApp = textoWhatsApp;
@@ -297,7 +359,22 @@ const DATA = /*__DATOS__*/null;
   const grupo = L.layerGroup().addTo(mapa);
   mapa.fitBounds(L.latLngBounds(DATA.ciudades.map(c => [c.lat, c.lon])).pad(0.08));
 
+  const lienzo = L.canvas({padding:0.5});
+  function pintarQuebradas(){
+    grupo.clearLayers();
+    if (QB && QB.vigente) {
+      (QB.puntos || []).slice().sort((a,b) => a[2]-b[2]).forEach(([la,lo,n]) =>
+        L.circleMarker([la,lo], {renderer:lienzo, radius:3, stroke:false, fillColor:col(n), fillOpacity:.85, interactive:false}).addTo(grupo));
+    }
+    DATA.ciudades.forEach(c => {
+      const q = QB ? QB.ciudades[c.id] : {nivel:0, cerca:0};
+      L.circleMarker([c.lat, c.lon], {radius:8, color:'#fff', weight:2, fillColor:col(q.nivel), fillOpacity:1})
+        .bindTooltip(`<b>${esc(c.ciudad)}</b><br>Quebradas: ${NOM(q.nivel)}${q.cerca ? ' · ' + q.cerca + ' a ≤' + QB.radio_km + ' km' : ''}`, {direction:'top'}).addTo(grupo);
+    });
+    [...$('tabs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.f === 'q'));
+  }
   function pintar(f){
+    if (f === 'q') return pintarQuebradas();
     grupo.clearLayers();
     const polys = (DATA.poligonos[f] || []).slice().sort((a,b) => a.nivel - b.nivel);
     polys.forEach(p => L.geoJSON(p.geom, {style:{color:col(p.nivel), weight:1, fillColor:col(p.nivel), fillOpacity:.35}, interactive:false}).addTo(grupo));
@@ -308,7 +385,8 @@ const DATA = /*__DATOS__*/null;
     });
     [...$('tabs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
   }
-  $('tabs').innerHTML = DATA.fechas.map((f,i) => `<button type="button" data-f="${f}">${etiqueta(f,i)}</button>`).join('');
+  $('tabs').innerHTML = DATA.fechas.map((f,i) => `<button type="button" data-f="${f}">${etiqueta(f,i)}</button>`).join('')
+    + (QB ? '<button type="button" data-f="q">⛰️ Quebradas hoy</button>' : '');
   $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pintar(b.dataset.f); });
   pintar(DATA.fechas[0]);
 })();

@@ -1,8 +1,8 @@
 {
  "anio": 2026,
  "ultimo_nro": 505,
- "modo": "geoserver",
- "actualizado": "2026-12-06T17:38-05:00",
+ "modo": "web",
+ "actualizado": "2026-12-06T17:47-05:00",
  "fechas": [
   "2026-12-06",
   "2026-12-07",
@@ -414,7 +414,7 @@
  ],
  "avisos": [
   {
-   "id": "",
+   "id": "29432",
    "anio": 2026,
    "nro": 501,
    "titulo": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
@@ -423,10 +423,187 @@
    "inicio": "2026-12-06",
    "fin": "2026-12-08",
    "nivel_max": 4,
-   "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico",
+   "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=29432&c=00&d=SENA",
    "mapas": 3
   }
  ],
+ "quebradas": {
+  "fecha": "2026-12-06",
+  "vigente": true,
+  "radio_km": 10,
+  "ciudades": {
+   "tumbes": {
+    "nivel": 4,
+    "cerca": 1,
+    "distritos": [
+     "Corrales"
+    ],
+    "provincia": {
+     "2": 0,
+     "3": 6,
+     "4": 39
+    }
+   },
+   "piura": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 29,
+     "4": 27
+    }
+   },
+   "sullana": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 39,
+     "4": 33
+    }
+   },
+   "talara": {
+    "nivel": 4,
+    "cerca": 2,
+    "distritos": [
+     "Lobitos",
+     "Pariñas"
+    ],
+    "provincia": {
+     "2": 0,
+     "3": 4,
+     "4": 43
+    }
+   },
+   "paita": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "chiclayo": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 9,
+     "3": 0,
+     "4": 11
+    }
+   },
+   "trujillo": {
+    "nivel": 3,
+    "cerca": 25,
+    "distritos": [
+     "El Porvenir",
+     "Florencia De Mora",
+     "Huanchaco",
+     "La Esperanza",
+     "Laredo",
+     "Moche",
+     "Trujillo",
+     "Victor Larco Herrera"
+    ],
+    "provincia": {
+     "2": 4,
+     "3": 65,
+     "4": 49
+    }
+   },
+   "pataz": {
+    "nivel": 3,
+    "cerca": 34,
+    "distritos": [
+     "Chillia",
+     "Huayo",
+     "Parcoy",
+     "Pias"
+    ],
+    "provincia": {
+     "2": 54,
+     "3": 197,
+     "4": 0
+    }
+   },
+   "chimbote": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 52,
+     "3": 32,
+     "4": 15
+    }
+   },
+   "huaraz": {
+    "nivel": 4,
+    "cerca": 14,
+    "distritos": [
+     "Huaraz",
+     "Independencia",
+     "Jangas",
+     "Tarica"
+    ],
+    "provincia": {
+     "2": 33,
+     "3": 127,
+     "4": 67
+    }
+   },
+   "cajamarca": {
+    "nivel": 3,
+    "cerca": 31,
+    "distritos": [
+     "Cajamarca",
+     "Jesus",
+     "Llacanora",
+     "Los Baños Del Inca",
+     "Magdalena",
+     "San Juan"
+    ],
+    "provincia": {
+     "2": 95,
+     "3": 70,
+     "4": 22
+    }
+   },
+   "jaen": {
+    "nivel": 2,
+    "cerca": 5,
+    "distritos": [
+     "Bellavista",
+     "Jaen",
+     "Las Pirias"
+    ],
+    "provincia": {
+     "2": 119,
+     "3": 43,
+     "4": 18
+    }
+   }
+  },
+  "textos": {
+   "3": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Evitar actividades en áreas expuestas al impacto de activacion de quebradas. Recomendar proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   },
+   "2": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Estar atentos a la información oficial y seguir las instrucciones de las autoridades competentes."
+   },
+   "4": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud extrema en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Reprogramar actividades en áreas expuestas al impacto de activacion de quebradas. Proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   }
+  },
+  "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
+ },
  "errores": [],
  "fuente": "https://www.senamhi.gob.pe/?p=aviso-meteorologico"
 }

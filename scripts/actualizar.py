@@ -246,6 +246,71 @@ def pronostico_mm(ciudades, fechas):
     return salida
 
 
+# ---------------------------------------------------------------- activación de quebradas (SENAMHI, próximas 24 h)
+URL_QUEBRADAS = ("https://idesep.senamhi.gob.pe/geoserver/g_acti_quebrada/ows?service=WFS&version=1.0.0&request=GetFeature"
+                 "&typeName=g_acti_quebrada:view_av_activ_qdra&outputFormat=application/json&cql_filter={filtro}")
+URL_QUEBRADAS_WEB = "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
+RADIO_QUEBRADA_KM = 10
+
+
+def _sin_tilde(t):
+    return (str(t).upper().replace("Á", "A").replace("É", "E").replace("Í", "I").replace("Ó", "O")
+            .replace("Ú", "U").replace("Ü", "U"))
+
+
+def _km(lat1, lon1, lat2, lon2):
+    import math
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(a))
+
+
+def quebradas(ciudades, hoy):
+    """Nivel de activación de quebradas por ciudad: el más alto entre las quebradas a <= RADIO_QUEBRADA_KM
+    del centro de la ciudad, más el conteo por nivel en toda la provincia."""
+    deps = sorted({_sin_tilde(c["departamento"]) for c in ciudades})
+    filtro = urllib.parse.quote("nombdep IN (" + ",".join(f"'{d}'" for d in deps) + ")")
+    datos = json.loads(descargar(URL_QUEBRADAS.format(filtro=filtro), timeout=120))
+    feats = [f for f in (datos.get("features") or []) if f.get("geometry")]
+    fechas = sorted({str(f["properties"].get("fecha", ""))[:10] for f in feats})
+    fecha = fechas[-1] if fechas else None
+    vigente = bool(fecha) and fecha >= hoy.isoformat()
+    if not vigente:
+        feats = []
+    margen = RADIO_QUEBRADA_KM / 100  # ~grados, para descartar rápido
+    textos, puntos = {}, []
+    res = {c["id"]: {"nivel": 0, "cerca": 0, "distritos": [], "provincia": {"2": 0, "3": 0, "4": 0}} for c in ciudades}
+    provs = {c["id"]: _sin_tilde(c["provincia"]) for c in ciudades}
+    for ft in feats:
+        pr, geom = ft["properties"], ft["geometry"]
+        n = nivel_num(pr.get("nivel"))
+        textos.setdefault(str(n), {"descripcion": pr.get("descripcion", ""), "recomendacion": pr.get("recomendacion", "")})
+        bb = bbox_de(geom)
+        prov = _sin_tilde(pr.get("nombprov", ""))
+        en_prov = False
+        for c in ciudades:
+            r = res[c["id"]]
+            if prov == provs[c["id"]] and str(n) in r["provincia"]:
+                r["provincia"][str(n)] += 1
+                en_prov = True
+            if not (bb[0] - margen <= c["lon"] <= bb[2] + margen and bb[1] - margen <= c["lat"] <= bb[3] + margen):
+                continue
+            dentro = contiene(geom, c["lon"], c["lat"])
+            dist = 0 if dentro else min(_km(c["lat"], c["lon"], y, x) for poly in poligonos(geom) for x, y in poly[0])
+            if dist <= RADIO_QUEBRADA_KM:
+                r["nivel"] = max(r["nivel"], n)
+                r["cerca"] += 1
+                dist_nom = str(pr.get("nombdist", "")).title()
+                if dist_nom and dist_nom not in r["distritos"]:
+                    r["distritos"].append(dist_nom)
+        if en_prov:
+            puntos.append([round((bb[1] + bb[3]) / 2, 4), round((bb[0] + bb[2]) / 2, 4), n])
+    for r in res.values():
+        r["distritos"].sort()
+    return {"fecha": fecha, "vigente": vigente, "radio_km": RADIO_QUEBRADA_KM, "ciudades": res,
+            "textos": textos, "puntos": puntos, "url": URL_QUEBRADAS_WEB}
+
+
 # ---------------------------------------------------------------- proceso
 def procesar():
     ciudades = json.loads((RAIZ / "ubicaciones.json").read_text(encoding="utf-8"))
@@ -308,6 +373,13 @@ def procesar():
     except Exception as e:  # noqa: BLE001
         errores.append(f"Pronóstico en mm no disponible: {e}")
 
+    # Activación de quebradas (si falla, el tablero sigue con la lluvia)
+    try:
+        qb = quebradas(ciudades, hoy)
+    except Exception as e:  # noqa: BLE001
+        errores.append(f"Quebradas no disponible: {e}")
+        qb = None
+
     # Completar vigencia y descartar avisos ya vencidos
     vigentes = []
     for av in avisos:
@@ -332,6 +404,7 @@ def procesar():
         "ciudades": [dict(c, dias=resultado[c["id"]]) for c in ciudades],
         "avisos": avisos,
         "poligonos": poligonos_mapa,
+        "quebradas": qb,
         "errores": errores,
         "fuente": URL_LISTA,
     }
@@ -340,6 +413,8 @@ def procesar():
 
 def escribir(salida):
     sin_poligonos = {k: v for k, v in salida.items() if k != "poligonos"}
+    if sin_poligonos.get("quebradas"):
+        sin_poligonos["quebradas"] = {k: v for k, v in sin_poligonos["quebradas"].items() if k != "puntos"}
     (RAIZ / "data").mkdir(exist_ok=True)
     (RAIZ / "data" / "historico").mkdir(exist_ok=True)
     texto = json.dumps(sin_poligonos, ensure_ascii=False, indent=1)
@@ -369,9 +444,17 @@ def mm_txt(d):
     return f"{d['mm']:.0f} mm" + (f" ({d['prob']}%)" if d.get("prob") is not None else "")
 
 
+def quebradas_criticas(salida, umbral=3):
+    qb = salida.get("quebradas") or {}
+    if not qb.get("vigente"):
+        return []
+    return [(c, qb["ciudades"][c["id"]]) for c in salida["ciudades"] if qb["ciudades"][c["id"]]["nivel"] >= umbral]
+
+
 def enviar_correo(salida, forzar=False):
     filas = criticas(salida)
-    if not filas and not forzar:
+    qfilas = quebradas_criticas(salida)
+    if not filas and not qfilas and not forzar:
         print("Correo: no hay ciudades en naranja/rojo, no se envía.")
         return
     user, pwd, to = os.getenv("SMTP_USER"), os.getenv("SMTP_PASS"), os.getenv("MAIL_TO")
@@ -388,8 +471,20 @@ def enviar_correo(salida, forzar=False):
 
     n_rojo = len({c["id"] for c, _, d in filas if d["nivel"] == 4})
     n_nar = len({c["id"] for c, _, d in filas if d["nivel"] == 3})
-    asunto = f"Alertas FEN · Lluvias norte · {n_rojo} ciudad(es) en rojo, {n_nar} en naranja" if filas \
-        else "Alertas FEN · Prueba de correo"
+    q_rojo = len([1 for _, q in qfilas if q["nivel"] == 4])
+    asunto = (f"Alertas FEN · Norte · Lluvia: {n_rojo} ciudad(es) en rojo, {n_nar} en naranja"
+              f" · Quebradas: {len(qfilas)} en naranja/rojo" + (f" ({q_rojo} rojo)" if q_rojo else "")) \
+        if (filas or qfilas) else "Alertas FEN · Prueba de correo"
+    td = "padding:6px 10px;border-bottom:1px solid #e5e7eb"
+    q_html = "".join(
+        f"<tr><td style='{td}'><b>{c['ciudad']}</b> <span style='color:#64748b'>({c['departamento']})</span></td>"
+        f"<td style='{td}'><span style='background:{NIVELES[q['nivel']][1]};color:#fff;border-radius:4px;padding:2px 8px;"
+        f"font-weight:600'>{NIVELES[q['nivel']][0]}</span></td><td style='{td}'>{q['cerca']}</td>"
+        f"<td style='{td};color:#475569'>{', '.join(q['distritos'][:6])}</td></tr>" for c, q in qfilas)
+    q_bloque = (f"""<h3 style="margin:22px 0 6px">Activación de quebradas (próximas 24 h)</h3>
+<table style="border-collapse:collapse;width:100%;font-size:14px"><tr style="background:#f1f5f9;text-align:left">
+<th style="padding:6px 10px">Ciudad</th><th style="padding:6px 10px">Nivel</th><th style="padding:6px 10px">Quebradas a ≤{RADIO_QUEBRADA_KM} km</th>
+<th style="padding:6px 10px">Distritos</th></tr>{q_html}</table>""") if qfilas else ""
 
     filas_html = "".join(
         f"<tr><td style='padding:6px 10px;border-bottom:1px solid #e5e7eb'><b>{c['ciudad']}</b> "
@@ -404,18 +499,22 @@ def enviar_correo(salida, forzar=False):
     ) or "<tr><td colspan=5 style='padding:8px'>Sin ciudades en naranja o rojo (correo de prueba).</td></tr>"
 
     html = f"""<div style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:720px">
-<h2 style="margin:0 0 4px">Alertas FEN · Lluvias en el norte</h2>
+<h2 style="margin:0 0 4px">Alertas FEN · Lluvias y quebradas en el norte</h2>
 <p style="margin:0 0 14px;color:#475569">Actualizado {salida['actualizado'].replace('T', ' ')} (hora Lima). Fuente: SENAMHI.</p>
 <table style="border-collapse:collapse;width:100%;font-size:14px">
 <tr style="background:#f1f5f9;text-align:left"><th style="padding:6px 10px">Ciudad</th><th style="padding:6px 10px">Día</th>
 <th style="padding:6px 10px">Nivel SENAMHI</th><th style="padding:6px 10px">Lluvia pronosticada*</th>
 <th style="padding:6px 10px">Aviso SENAMHI</th></tr>{filas_html}</table>
+{q_bloque}
 <p style="margin-top:10px;font-size:12px;color:#64748b">Naranja = peligro importante, prepararse y activar medidas preventivas. Rojo = peligro extremo, actuar y seguir las indicaciones de las autoridades.<br>
 * Lluvia acumulada pronosticada en el día (mm) y probabilidad máxima. Dato referencial de Open-Meteo, no oficial; prevalece el aviso de SENAMHI.</p>
 {f'<p style="margin-top:16px"><a href="{url}">Ver el tablero completo</a></p>' if url else ''}
 </div>"""
     texto = "\n".join(f"- {c['ciudad']} ({c['departamento']}) {fmt(f)}: {NIVELES[d['nivel']][0]} · {mm_txt(d)}"
                       for c, f, d in filas)
+    if qfilas:
+        texto += "\n\nQuebradas (próximas 24 h):\n" + "\n".join(
+            f"- {c['ciudad']}: {NIVELES[q['nivel']][0]} ({q['cerca']} quebradas a <= {RADIO_QUEBRADA_KM} km)" for c, q in qfilas)
 
     msg = EmailMessage()
     msg["Subject"] = asunto
@@ -450,6 +549,12 @@ def main():
     for c in salida["ciudades"]:
         print(f"  {c['ciudad']:<10} " + "  ".join(
             f"{f[5:]}:{NIVELES[c['dias'][f]['nivel']][0]:<9}{mm_txt(c['dias'][f]):>12}" for f in salida["fechas"]))
+    qb = salida.get("quebradas")
+    if qb:
+        print(f"Quebradas ({qb['fecha']}, {'vigente' if qb['vigente'] else 'sin aviso vigente'}):")
+        for c in salida["ciudades"]:
+            q = qb["ciudades"][c["id"]]
+            print(f"  {c['ciudad']:<10} {NIVELES[q['nivel']][0]:<9} cerca={q['cerca']:<3} provincia={q['provincia']}")
     for e in salida["errores"]:
         print("  ERROR:", e)
 

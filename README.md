@@ -1,6 +1,6 @@
-# Alertas FEN · Lluvias en el norte
+# Alertas FEN · Lluvias y quebradas en el norte
 
-Tablero público con los **avisos de lluvia de SENAMHI** para ciudades del norte del Perú (Tumbes, Piura, Lambayeque, La Libertad, Cajamarca y Áncash). Se actualiza solo dos veces al día.
+Tablero público con los **avisos de lluvia** y de **activación de quebradas** de SENAMHI para ciudades del norte del Perú (Tumbes, Piura, Lambayeque, La Libertad, Cajamarca y Áncash). Se actualiza solo dos veces al día.
 
 **Página:** https://inberninzon.github.io/alertas-fen/
 
@@ -14,13 +14,14 @@ Tablero público con los **avisos de lluvia de SENAMHI** para ciudades del norte
    - naranja: peligro importante
    - rojo: peligro extremo
 5. Suma la lluvia pronosticada en el día (mm y probabilidad) para cada ciudad, desde [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Es un dato referencial y no oficial: ante cualquier diferencia prevalece el aviso de SENAMHI.
-6. Genera `index.html`, `data/alertas.json` y una copia diaria en `data/historico/`.
-7. GitHub Actions lo corre a las **06:00** y a las **18:00** (hora Lima) y GitHub Pages publica la página.
+6. Lee el aviso de **activación de quebradas** de SENAMHI para las próximas 24 horas (capa `g_acti_quebrada:view_av_activ_qdra`). A cada ciudad le asigna el nivel más alto entre las quebradas a 10 km o menos de su centro y cuenta las quebradas con aviso en su provincia.
+7. Genera `index.html`, `data/alertas.json` y una copia diaria en `data/historico/`.
+8. GitHub Actions lo corre a las **06:00** y a las **18:00** (hora Lima) y GitHub Pages publica la página.
 
 Si SENAMHI no responde, el proceso termina con error y la página conserva la última versión buena.
 
 ## Correo de alerta (naranja / rojo)
-La corrida de las 06:00 envía un correo solo si alguna ciudad está en naranja o rojo en los próximos 3 días. Para activarlo:
+La corrida de las 06:00 envía un correo solo si alguna ciudad está en naranja o rojo por lluvia (próximos 3 días) o por quebradas (próximas 24 horas). Para activarlo:
 
 1. En la cuenta de Gmail que enviará el correo, activa la verificación en 2 pasos y crea una **contraseña de aplicación** (Cuenta de Google → Seguridad → Contraseñas de aplicaciones).
 2. En el repositorio, entra a **Settings → Secrets and variables → Actions → New repository secret** y crea:
