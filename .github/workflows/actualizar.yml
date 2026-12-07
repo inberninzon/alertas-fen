@@ -2,8 +2,12 @@ name: Actualizar alertas
 
 on:
   schedule:
-    - cron: "0 11 * * *"   # 06:00 hora Lima (con correo si hay naranja/rojo)
-    - cron: "0 23 * * *"   # 18:00 hora Lima (solo página)
+    # GitHub retrasa u omite los cron en hora exacta (alta demanda); por eso
+    # se usan minutos no redondos y una corrida de respaldo en cada turno.
+    - cron: "37 10 * * *"  # 05:37 hora Lima (con correo si hay naranja/rojo)
+    - cron: "13 12 * * *"  # 07:13 hora Lima, respaldo (solo página)
+    - cron: "37 22 * * *"  # 17:37 hora Lima (solo página)
+    - cron: "13 0 * * *"   # 19:13 hora Lima, respaldo (solo página)
   workflow_dispatch:
     inputs:
       correo:
@@ -41,7 +45,7 @@ jobs:
           PAGINA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           ARGS=""
-          if [ "${{ github.event.schedule }}" = "0 11 * * *" ] || [ "${{ inputs.correo }}" = "true" ]; then ARGS="--correo"; fi
+          if [ "${{ github.event.schedule }}" = "37 10 * * *" ] || [ "${{ inputs.correo }}" = "true" ]; then ARGS="--correo"; fi
           if [ "${{ inputs.forzar_correo }}" = "true" ]; then ARGS="--forzar-correo"; fi
           python scripts/actualizar.py $ARGS
 
