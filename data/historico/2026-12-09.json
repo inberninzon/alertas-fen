@@ -1,8 +1,8 @@
 {
  "anio": 2026,
- "ultimo_nro": 507,
+ "ultimo_nro": 509,
  "modo": "geoserver",
- "actualizado": "2026-12-09T06:13-05:00",
+ "actualizado": "2026-12-09T20:06-05:00",
  "fechas": [
   "2026-12-09",
   "2026-12-10",
@@ -44,15 +44,15 @@
      "avisos": [
       506
      ],
-     "mm": 27.4,
-     "prob": 100
+     "mm": 32.1,
+     "prob": 96
     },
     "2026-12-10": {
      "nivel": 3,
      "avisos": [
       506
      ],
-     "mm": 27.9,
+     "mm": 7.7,
      "prob": 96
     },
     "2026-12-11": {
@@ -60,8 +60,8 @@
      "avisos": [
       506
      ],
-     "mm": 0.4,
-     "prob": 46
+     "mm": 4.0,
+     "prob": 75
     }
    }
   },
@@ -78,7 +78,7 @@
      "avisos": [
       506
      ],
-     "mm": 24.0,
+     "mm": 29.6,
      "prob": 100
     },
     "2026-12-10": {
@@ -86,16 +86,16 @@
      "avisos": [
       506
      ],
-     "mm": 53.1,
-     "prob": 100
+     "mm": 26.7,
+     "prob": 96
     },
     "2026-12-11": {
      "nivel": 3,
      "avisos": [
       506
      ],
-     "mm": 32.5,
-     "prob": 82
+     "mm": 48.6,
+     "prob": 99
     }
    }
   },
@@ -112,7 +112,7 @@
      "avisos": [
       506
      ],
-     "mm": 35.0,
+     "mm": 29.3,
      "prob": 100
     },
     "2026-12-10": {
@@ -120,7 +120,7 @@
      "avisos": [
       506
      ],
-     "mm": 37.0,
+     "mm": 27.7,
      "prob": 100
     },
     "2026-12-11": {
@@ -128,8 +128,8 @@
      "avisos": [
       506
      ],
-     "mm": 21.1,
-     "prob": 86
+     "mm": 95.1,
+     "prob": 99
     }
    }
   },
@@ -146,24 +146,24 @@
      "avisos": [
       506
      ],
-     "mm": 11.3,
-     "prob": 100
+     "mm": 8.8,
+     "prob": 97
     },
     "2026-12-10": {
      "nivel": 3,
      "avisos": [
       506
      ],
-     "mm": 29.3,
-     "prob": 100
+     "mm": 8.0,
+     "prob": 98
     },
     "2026-12-11": {
      "nivel": 3,
      "avisos": [
       506
      ],
-     "mm": 0.2,
-     "prob": 39
+     "mm": 3.8,
+     "prob": 75
     }
    }
   },
@@ -180,7 +180,7 @@
      "avisos": [
       506
      ],
-     "mm": 7.9,
+     "mm": 5.8,
      "prob": 99
     },
     "2026-12-10": {
@@ -188,16 +188,16 @@
      "avisos": [
       506
      ],
-     "mm": 15.8,
-     "prob": 100
+     "mm": 16.6,
+     "prob": 98
     },
     "2026-12-11": {
      "nivel": 3,
      "avisos": [
       506
      ],
-     "mm": 4.8,
-     "prob": 79
+     "mm": 32.0,
+     "prob": 93
     }
    }
   },
@@ -214,7 +214,7 @@
      "avisos": [
       506
      ],
-     "mm": 7.3,
+     "mm": 3.5,
      "prob": 100
     },
     "2026-12-10": {
@@ -222,14 +222,14 @@
      "avisos": [
       506
      ],
-     "mm": 5.1,
+     "mm": 1.9,
      "prob": 100
     },
     "2026-12-11": {
      "nivel": 1,
      "avisos": [],
-     "mm": 0.3,
-     "prob": 73
+     "mm": 4.0,
+     "prob": 65
     }
    }
   },
@@ -244,7 +244,7 @@
     "2026-12-09": {
      "nivel": 1,
      "avisos": [],
-     "mm": 1.4,
+     "mm": 1.8,
      "prob": 100
     },
     "2026-12-10": {
@@ -252,7 +252,7 @@
      "avisos": [
       506
      ],
-     "mm": 0.0,
+     "mm": 0.5,
      "prob": 100
     },
     "2026-12-11": {
@@ -260,8 +260,8 @@
      "avisos": [
       506
      ],
-     "mm": 0.7,
-     "prob": 96
+     "mm": 0.5,
+     "prob": 93
     }
    }
   },
@@ -276,19 +276,19 @@
     "2026-12-09": {
      "nivel": 1,
      "avisos": [],
-     "mm": 44.8,
+     "mm": 54.9,
      "prob": 100
     },
     "2026-12-10": {
      "nivel": 1,
      "avisos": [],
-     "mm": 44.4,
+     "mm": 22.1,
      "prob": 100
     },
     "2026-12-11": {
      "nivel": 1,
      "avisos": [],
-     "mm": 37.8,
+     "mm": 40.1,
      "prob": 100
     }
    }
@@ -304,20 +304,20 @@
     "2026-12-09": {
      "nivel": 1,
      "avisos": [],
-     "mm": 0.3,
-     "prob": 14
+     "mm": 0.2,
+     "prob": 12
     },
     "2026-12-10": {
      "nivel": 1,
      "avisos": [],
-     "mm": 3.1,
-     "prob": 37
+     "mm": 0.3,
+     "prob": 31
     },
     "2026-12-11": {
      "nivel": 1,
      "avisos": [],
-     "mm": 0.0,
-     "prob": 14
+     "mm": 0.1,
+     "prob": 10
     }
    }
   },
@@ -334,7 +334,7 @@
      "avisos": [
       506
      ],
-     "mm": 10.3,
+     "mm": 8.0,
      "prob": 100
     },
     "2026-12-10": {
@@ -342,7 +342,7 @@
      "avisos": [
       506
      ],
-     "mm": 15.8,
+     "mm": 7.5,
      "prob": 100
     },
     "2026-12-11": {
@@ -350,7 +350,7 @@
      "avisos": [
       506
      ],
-     "mm": 6.4,
+     "mm": 10.5,
      "prob": 100
     }
    }
@@ -368,7 +368,7 @@
      "avisos": [
       506
      ],
-     "mm": 4.3,
+     "mm": 7.4,
      "prob": 100
     },
     "2026-12-10": {
@@ -376,7 +376,7 @@
      "avisos": [
       506
      ],
-     "mm": 5.7,
+     "mm": 7.8,
      "prob": 100
     },
     "2026-12-11": {
@@ -384,8 +384,8 @@
      "avisos": [
       506
      ],
-     "mm": 8.6,
-     "prob": 100
+     "mm": 8.0,
+     "prob": 96
     }
    }
   },
@@ -400,20 +400,20 @@
     "2026-12-09": {
      "nivel": 1,
      "avisos": [],
-     "mm": 3.2,
-     "prob": 96
+     "mm": 4.0,
+     "prob": 98
     },
     "2026-12-10": {
      "nivel": 1,
      "avisos": [],
-     "mm": 2.6,
+     "mm": 3.9,
      "prob": 74
     },
     "2026-12-11": {
      "nivel": 1,
      "avisos": [],
-     "mm": 2.4,
-     "prob": 61
+     "mm": 1.6,
+     "prob": 75
     }
    }
   }
@@ -434,18 +434,20 @@
   }
  ],
  "quebradas": {
-  "fecha": "2026-12-08",
-  "vigente": false,
+  "fecha": "2026-12-09",
+  "vigente": true,
   "radio_km": 10,
   "ciudades": {
    "tumbes": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 4,
+    "cerca": 1,
+    "distritos": [
+     "Corrales"
+    ],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 6,
+     "4": 39
     }
    },
    "piura": {
@@ -454,8 +456,8 @@
     "distritos": [],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 10,
+     "4": 41
     }
    },
    "sullana": {
@@ -464,18 +466,21 @@
     "distritos": [],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 36,
+     "4": 36
     }
    },
    "talara": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 4,
+    "cerca": 2,
+    "distritos": [
+     "Lobitos",
+     "Pariñas"
+    ],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 6,
+     "4": 41
     }
    },
    "paita": {
@@ -494,28 +499,37 @@
     "distritos": [],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 13,
+     "4": 16
     }
    },
    "trujillo": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 2,
+    "cerca": 8,
+    "distritos": [
+     "El Porvenir",
+     "Huanchaco",
+     "La Esperanza"
+    ],
     "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
+     "2": 48,
+     "3": 15,
+     "4": 15
     }
    },
    "pataz": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 3,
+    "cerca": 34,
+    "distritos": [
+     "Chillia",
+     "Huayo",
+     "Parcoy",
+     "Pias"
+    ],
     "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
+     "2": 116,
+     "3": 153,
+     "4": 8
     }
    },
    "chimbote": {
@@ -523,43 +537,72 @@
     "cerca": 0,
     "distritos": [],
     "provincia": {
-     "2": 0,
-     "3": 0,
+     "2": 1,
+     "3": 22,
      "4": 0
     }
    },
    "huaraz": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 4,
+    "cerca": 14,
+    "distritos": [
+     "Huaraz",
+     "Independencia",
+     "Jangas",
+     "Tarica"
+    ],
     "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
+     "2": 42,
+     "3": 64,
+     "4": 71
     }
    },
    "cajamarca": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 4,
+    "cerca": 30,
+    "distritos": [
+     "Cajamarca",
+     "Jesus",
+     "Llacanora",
+     "Los Baños Del Inca",
+     "Magdalena",
+     "San Juan"
+    ],
     "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
+     "2": 9,
+     "3": 27,
+     "4": 120
     }
    },
    "jaen": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 4,
+    "cerca": 20,
+    "distritos": [
+     "Bellavista",
+     "Jaen",
+     "Las Pirias"
+    ],
     "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
+     "2": 45,
+     "3": 78,
+     "4": 142
     }
    }
   },
-  "textos": {},
+  "textos": {
+   "2": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Estar atentos a la información oficial y seguir las instrucciones de las autoridades competentes."
+   },
+   "4": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud extrema en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Reprogramar actividades en áreas expuestas al impacto de activacion de quebradas. Proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   },
+   "3": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Evitar actividades en áreas expuestas al impacto de activacion de quebradas. Recomendar proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   }
+  },
   "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
  },
  "errores": [],
