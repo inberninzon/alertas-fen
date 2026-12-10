@@ -1,0 +1,551 @@
+{
+ "anio": 2026,
+ "ultimo_nro": 509,
+ "modo": "geoserver",
+ "actualizado": "2026-12-10T05:47-05:00",
+ "fechas": [
+  "2026-12-10",
+  "2026-12-11",
+  "2026-12-12"
+ ],
+ "niveles": {
+  "0": {
+   "nombre": "Sin aviso",
+   "color": "#94a3b8"
+  },
+  "1": {
+   "nombre": "Verde",
+   "color": "#22a06b"
+  },
+  "2": {
+   "nombre": "Amarillo",
+   "color": "#f5c400"
+  },
+  "3": {
+   "nombre": "Naranja",
+   "color": "#f07c00"
+  },
+  "4": {
+   "nombre": "Rojo",
+   "color": "#e01e1e"
+  }
+ },
+ "ciudades": [
+  {
+   "id": "tumbes",
+   "ciudad": "Tumbes",
+   "provincia": "Tumbes",
+   "departamento": "Tumbes",
+   "lat": -3.5669,
+   "lon": -80.4515,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 9.8,
+     "prob": 84
+    },
+    "2026-12-11": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 6.5,
+     "prob": 69
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 22.9,
+     "prob": 96
+    }
+   }
+  },
+  {
+   "id": "piura",
+   "ciudad": "Piura",
+   "provincia": "Piura",
+   "departamento": "Piura",
+   "lat": -5.1945,
+   "lon": -80.6328,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 4,
+     "avisos": [
+      506
+     ],
+     "mm": 38.4,
+     "prob": 98
+    },
+    "2026-12-11": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 39.4,
+     "prob": 98
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 10.8,
+     "prob": 89
+    }
+   }
+  },
+  {
+   "id": "sullana",
+   "ciudad": "Sullana",
+   "provincia": "Sullana",
+   "departamento": "Piura",
+   "lat": -4.9039,
+   "lon": -80.6853,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 4,
+     "avisos": [
+      506
+     ],
+     "mm": 29.7,
+     "prob": 100
+    },
+    "2026-12-11": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 41.9,
+     "prob": 99
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 50.0,
+     "prob": 98
+    }
+   }
+  },
+  {
+   "id": "talara",
+   "ciudad": "Talara",
+   "provincia": "Talara",
+   "departamento": "Piura",
+   "lat": -4.5772,
+   "lon": -81.2719,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 23.3,
+     "prob": 90
+    },
+    "2026-12-11": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 7.6,
+     "prob": 74
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 12.3,
+     "prob": 87
+    }
+   }
+  },
+  {
+   "id": "paita",
+   "ciudad": "Paita",
+   "provincia": "Paita",
+   "departamento": "Piura",
+   "lat": -5.0892,
+   "lon": -81.1144,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 22.0,
+     "prob": 97
+    },
+    "2026-12-11": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 31.5,
+     "prob": 95
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 15.7,
+     "prob": 92
+    }
+   }
+  },
+  {
+   "id": "chiclayo",
+   "ciudad": "Chiclayo",
+   "provincia": "Chiclayo",
+   "departamento": "Lambayeque",
+   "lat": -6.7714,
+   "lon": -79.8409,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 2,
+     "avisos": [
+      506
+     ],
+     "mm": 1.7,
+     "prob": 100
+    },
+    "2026-12-11": {
+     "nivel": 1,
+     "avisos": [],
+     "mm": 2.7,
+     "prob": 93
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 4.0,
+     "prob": 98
+    }
+   }
+  },
+  {
+   "id": "trujillo",
+   "ciudad": "Trujillo",
+   "provincia": "Trujillo",
+   "departamento": "La Libertad",
+   "lat": -8.1116,
+   "lon": -79.0287,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 2,
+     "avisos": [
+      506
+     ],
+     "mm": 0.0,
+     "prob": 96
+    },
+    "2026-12-11": {
+     "nivel": 2,
+     "avisos": [
+      506
+     ],
+     "mm": 0.4,
+     "prob": 86
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 0.4,
+     "prob": 100
+    }
+   }
+  },
+  {
+   "id": "pataz",
+   "ciudad": "Pataz",
+   "provincia": "Pataz",
+   "departamento": "La Libertad",
+   "lat": -8.0,
+   "lon": -77.5,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 1,
+     "avisos": [],
+     "mm": 41.4,
+     "prob": 100
+    },
+    "2026-12-11": {
+     "nivel": 1,
+     "avisos": [],
+     "mm": 33.1,
+     "prob": 100
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 31.2,
+     "prob": 100
+    }
+   }
+  },
+  {
+   "id": "chimbote",
+   "ciudad": "Chimbote",
+   "provincia": "Santa",
+   "departamento": "Ancash",
+   "lat": -9.0745,
+   "lon": -78.5936,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 1,
+     "avisos": [],
+     "mm": 0.4,
+     "prob": 18
+    },
+    "2026-12-11": {
+     "nivel": 1,
+     "avisos": [],
+     "mm": 0.3,
+     "prob": 10
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 0.4,
+     "prob": 10
+    }
+   }
+  },
+  {
+   "id": "huaraz",
+   "ciudad": "Huaraz",
+   "provincia": "Huaraz",
+   "departamento": "Ancash",
+   "lat": -9.5278,
+   "lon": -77.5278,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 7.6,
+     "prob": 100
+    },
+    "2026-12-11": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 6.9,
+     "prob": 100
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 10.3,
+     "prob": 100
+    }
+   }
+  },
+  {
+   "id": "cajamarca",
+   "ciudad": "Cajamarca",
+   "provincia": "Cajamarca",
+   "departamento": "Cajamarca",
+   "lat": -7.1638,
+   "lon": -78.5003,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 4,
+     "avisos": [
+      506
+     ],
+     "mm": 3.4,
+     "prob": 100
+    },
+    "2026-12-11": {
+     "nivel": 3,
+     "avisos": [
+      506
+     ],
+     "mm": 7.0,
+     "prob": 97
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 7.6,
+     "prob": 98
+    }
+   }
+  },
+  {
+   "id": "jaen",
+   "ciudad": "Jaén",
+   "provincia": "Jaen",
+   "departamento": "Cajamarca",
+   "lat": -5.7081,
+   "lon": -78.8077,
+   "dias": {
+    "2026-12-10": {
+     "nivel": 1,
+     "avisos": [],
+     "mm": 1.4,
+     "prob": 62
+    },
+    "2026-12-11": {
+     "nivel": 1,
+     "avisos": [],
+     "mm": 3.2,
+     "prob": 73
+    },
+    "2026-12-12": {
+     "nivel": 0,
+     "avisos": [],
+     "mm": 2.6,
+     "prob": 39
+    }
+   }
+  }
+ ],
+ "avisos": [
+  {
+   "id": "",
+   "anio": 2026,
+   "nro": 506,
+   "titulo": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
+   "estado": "Vigente",
+   "emision": "2026-12-07",
+   "inicio": "2026-12-09",
+   "fin": "2026-12-11",
+   "nivel_max": 4,
+   "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico",
+   "mapas": 3
+  }
+ ],
+ "quebradas": {
+  "fecha": "2026-12-09",
+  "vigente": false,
+  "radio_km": 10,
+  "ciudades": {
+   "tumbes": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "piura": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "sullana": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "talara": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "paita": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "chiclayo": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "trujillo": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "pataz": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "chimbote": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "huaraz": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "cajamarca": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   },
+   "jaen": {
+    "nivel": 0,
+    "cerca": 0,
+    "distritos": [],
+    "provincia": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    }
+   }
+  },
+  "textos": {},
+  "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
+ },
+ "errores": [],
+ "fuente": "https://www.senamhi.gob.pe/?p=aviso-meteorologico"
+}
