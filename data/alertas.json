@@ -2,7 +2,7 @@
  "anio": 2026,
  "ultimo_nro": 520,
  "modo": "geoserver",
- "actualizado": "2026-12-15T11:14-05:00",
+ "actualizado": "2026-12-15T14:33-05:00",
  "fechas": [
   "2026-12-15",
   "2026-12-16",
@@ -45,7 +45,7 @@
       515,
       519
      ],
-     "mm": 3.7,
+     "mm": 3.6,
      "prob": 93
     },
     "2026-12-16": {
@@ -54,7 +54,7 @@
       515,
       519
      ],
-     "mm": 45.5,
+     "mm": 35.1,
      "prob": 100
     },
     "2026-12-17": {
@@ -63,7 +63,7 @@
       515,
       519
      ],
-     "mm": 27.0,
+     "mm": 30.2,
      "prob": 98
     }
    }
@@ -91,7 +91,7 @@
       515,
       519
      ],
-     "mm": 65.5,
+     "mm": 44.2,
      "prob": 99
     },
     "2026-12-17": {
@@ -100,7 +100,7 @@
       515,
       519
      ],
-     "mm": 7.3,
+     "mm": 12.0,
      "prob": 98
     }
    }
@@ -119,7 +119,7 @@
       515,
       519
      ],
-     "mm": 1.9,
+     "mm": 2.1,
      "prob": 49
     },
     "2026-12-16": {
@@ -128,7 +128,7 @@
       515,
       519
      ],
-     "mm": 49.2,
+     "mm": 60.8,
      "prob": 100
     },
     "2026-12-17": {
@@ -137,7 +137,7 @@
       515,
       519
      ],
-     "mm": 11.9,
+     "mm": 32.2,
      "prob": 97
     }
    }
@@ -165,7 +165,7 @@
       515,
       519
      ],
-     "mm": 8.7,
+     "mm": 8.6,
      "prob": 91
     },
     "2026-12-17": {
@@ -174,7 +174,7 @@
       515,
       519
      ],
-     "mm": 16.4,
+     "mm": 18.8,
      "prob": 94
     }
    }
@@ -193,7 +193,7 @@
       515,
       519
      ],
-     "mm": 0.1,
+     "mm": 0.8,
      "prob": 35
     },
     "2026-12-16": {
@@ -202,7 +202,7 @@
       515,
       519
      ],
-     "mm": 11.6,
+     "mm": 5.4,
      "prob": 97
     },
     "2026-12-17": {
@@ -211,7 +211,7 @@
       515,
       519
      ],
-     "mm": 7.6,
+     "mm": 7.7,
      "prob": 98
     }
    }
@@ -230,7 +230,7 @@
       515,
       519
      ],
-     "mm": 0.2,
+     "mm": 0.1,
      "prob": 18
     },
     "2026-12-16": {
@@ -239,7 +239,7 @@
       515,
       519
      ],
-     "mm": 0.5,
+     "mm": 0.2,
      "prob": 71
     },
     "2026-12-17": {
@@ -248,7 +248,7 @@
       515,
       519
      ],
-     "mm": 0.0,
+     "mm": 0.4,
      "prob": 39
     }
    }
@@ -267,7 +267,7 @@
       515,
       519
      ],
-     "mm": 0.2,
+     "mm": 0.0,
      "prob": 51
     },
     "2026-12-16": {
@@ -276,7 +276,7 @@
       515,
       519
      ],
-     "mm": 0.0,
+     "mm": 0.3,
      "prob": 91
     },
     "2026-12-17": {
@@ -301,19 +301,19 @@
     "2026-12-15": {
      "nivel": 1,
      "avisos": [],
-     "mm": 15.5,
+     "mm": 9.1,
      "prob": 100
     },
     "2026-12-16": {
      "nivel": 1,
      "avisos": [],
-     "mm": 23.4,
+     "mm": 17.0,
      "prob": 93
     },
     "2026-12-17": {
      "nivel": 1,
      "avisos": [],
-     "mm": 13.9,
+     "mm": 19.9,
      "prob": 94
     }
    }
@@ -329,13 +329,13 @@
     "2026-12-15": {
      "nivel": 1,
      "avisos": [],
-     "mm": 0.9,
+     "mm": 1.3,
      "prob": 18
     },
     "2026-12-16": {
      "nivel": 1,
      "avisos": [],
-     "mm": 0.1,
+     "mm": 0.2,
      "prob": 4
     },
     "2026-12-17": {
@@ -343,7 +343,7 @@
      "avisos": [
       520
      ],
-     "mm": 1.3,
+     "mm": 0.8,
      "prob": 9
     }
    }
@@ -361,7 +361,7 @@
      "avisos": [
       519
      ],
-     "mm": 9.2,
+     "mm": 7.0,
      "prob": 100
     },
     "2026-12-16": {
@@ -370,7 +370,7 @@
       515,
       519
      ],
-     "mm": 5.3,
+     "mm": 6.4,
      "prob": 100
     },
     "2026-12-17": {
@@ -379,7 +379,7 @@
       515,
       519
      ],
-     "mm": 3.2,
+     "mm": 6.0,
      "prob": 94
     }
    }
@@ -397,7 +397,7 @@
      "avisos": [
       519
      ],
-     "mm": 1.1,
+     "mm": 1.3,
      "prob": 86
     },
     "2026-12-16": {
@@ -405,7 +405,7 @@
      "avisos": [
       519
      ],
-     "mm": 4.7,
+     "mm": 6.6,
      "prob": 100
     },
     "2026-12-17": {
@@ -413,7 +413,7 @@
      "avisos": [
       519
      ],
-     "mm": 1.1,
+     "mm": 2.2,
      "prob": 100
     }
    }
@@ -429,19 +429,19 @@
     "2026-12-15": {
      "nivel": 1,
      "avisos": [],
-     "mm": 0.5,
+     "mm": 0.9,
      "prob": 45
     },
     "2026-12-16": {
      "nivel": 1,
      "avisos": [],
-     "mm": 3.4,
+     "mm": 3.1,
      "prob": 80
     },
     "2026-12-17": {
      "nivel": 1,
      "avisos": [],
-     "mm": 1.7,
+     "mm": 0.9,
      "prob": 81
     }
    }
@@ -489,8 +489,8 @@
   }
  ],
  "quebradas": {
-  "fecha": "2026-12-14",
-  "vigente": false,
+  "fecha": "2026-12-15",
+  "vigente": true,
   "radio_km": 10,
   "ciudades": {
    "tumbes": {
@@ -498,8 +498,8 @@
     "cerca": 0,
     "distritos": [],
     "provincia": {
-     "2": 0,
-     "3": 0,
+     "2": 2,
+     "3": 2,
      "4": 0
     }
    },
@@ -518,7 +518,7 @@
     "cerca": 0,
     "distritos": [],
     "provincia": {
-     "2": 0,
+     "2": 1,
      "3": 0,
      "4": 0
     }
@@ -528,7 +528,7 @@
     "cerca": 0,
     "distritos": [],
     "provincia": {
-     "2": 0,
+     "2": 6,
      "3": 0,
      "4": 0
     }
@@ -614,7 +614,16 @@
     }
    }
   },
-  "textos": {},
+  "textos": {
+   "2": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Estar atentos a la información oficial y seguir las instrucciones de las autoridades competentes."
+   },
+   "3": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Evitar actividades en áreas expuestas al impacto de activacion de quebradas. Recomendar proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   }
+  },
   "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
  },
  "errores": [],
