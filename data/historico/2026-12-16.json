@@ -1,8 +1,8 @@
 {
  "anio": 2026,
- "ultimo_nro": 521,
+ "ultimo_nro": 523,
  "modo": "geoserver",
- "actualizado": "2026-12-16T15:06-05:00",
+ "actualizado": "2026-12-16T16:01-05:00",
  "fechas": [
   "2026-12-16",
   "2026-12-17",
@@ -464,8 +464,8 @@
   }
  ],
  "quebradas": {
-  "fecha": "2026-12-16",
-  "vigente": true,
+  "fecha": null,
+  "vigente": false,
   "radio_km": 10,
   "ciudades": {
    "tumbes": {
@@ -494,8 +494,8 @@
     "distritos": [],
     "provincia": {
      "2": 0,
-     "3": 2,
-     "4": 5
+     "3": 0,
+     "4": 0
     }
    },
    "talara": {
@@ -504,8 +504,8 @@
     "distritos": [],
     "provincia": {
      "2": 0,
-     "3": 8,
-     "4": 1
+     "3": 0,
+     "4": 0
     }
    },
    "paita": {
@@ -589,16 +589,7 @@
     }
    }
   },
-  "textos": {
-   "4": {
-    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud extrema en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
-    "recomendacion": "Revisar procedimientos de emergencia. Reprogramar actividades en áreas expuestas al impacto de activacion de quebradas. Proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
-   },
-   "3": {
-    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
-    "recomendacion": "Revisar procedimientos de emergencia. Evitar actividades en áreas expuestas al impacto de activacion de quebradas. Recomendar proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
-   }
-  },
+  "textos": {},
   "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
  },
  "errores": [],
