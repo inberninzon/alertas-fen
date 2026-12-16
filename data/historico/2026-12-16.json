@@ -2,7 +2,7 @@
  "anio": 2026,
  "ultimo_nro": 521,
  "modo": "geoserver",
- "actualizado": "2026-12-16T06:43-05:00",
+ "actualizado": "2026-12-16T15:06-05:00",
  "fechas": [
   "2026-12-16",
   "2026-12-17",
@@ -45,7 +45,7 @@
       515,
       519
      ],
-     "mm": 45.3,
+     "mm": 28.2,
      "prob": 100
     },
     "2026-12-17": {
@@ -54,14 +54,14 @@
       515,
       519
      ],
-     "mm": 14.1,
-     "prob": 98
+     "mm": 29.6,
+     "prob": 99
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 52.8,
-     "prob": 96
+     "mm": 108.4,
+     "prob": 98
     }
    }
   },
@@ -79,8 +79,8 @@
       515,
       519
      ],
-     "mm": 47.0,
-     "prob": 100
+     "mm": 41.5,
+     "prob": 96
     },
     "2026-12-17": {
      "nivel": 4,
@@ -88,14 +88,14 @@
       515,
       519
      ],
-     "mm": 17.9,
-     "prob": 99
+     "mm": 27.8,
+     "prob": 95
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 18.4,
-     "prob": 94
+     "mm": 11.4,
+     "prob": 93
     }
    }
   },
@@ -113,7 +113,7 @@
       515,
       519
      ],
-     "mm": 104.9,
+     "mm": 70.0,
      "prob": 100
     },
     "2026-12-17": {
@@ -122,14 +122,14 @@
       515,
       519
      ],
-     "mm": 39.4,
-     "prob": 100
+     "mm": 23.0,
+     "prob": 99
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 13.6,
-     "prob": 96
+     "mm": 13.3,
+     "prob": 94
     }
    }
   },
@@ -147,8 +147,8 @@
       515,
       519
      ],
-     "mm": 15.0,
-     "prob": 99
+     "mm": 12.3,
+     "prob": 97
     },
     "2026-12-17": {
      "nivel": 4,
@@ -156,14 +156,14 @@
       515,
       519
      ],
-     "mm": 34.5,
-     "prob": 100
+     "mm": 25.3,
+     "prob": 98
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 24.7,
-     "prob": 84
+     "mm": 41.6,
+     "prob": 86
     }
    }
   },
@@ -181,8 +181,8 @@
       515,
       519
      ],
-     "mm": 7.5,
-     "prob": 100
+     "mm": 11.3,
+     "prob": 99
     },
     "2026-12-17": {
      "nivel": 4,
@@ -190,14 +190,14 @@
       515,
       519
      ],
-     "mm": 23.1,
-     "prob": 100
+     "mm": 9.5,
+     "prob": 98
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 4.0,
-     "prob": 92
+     "mm": 7.0,
+     "prob": 86
     }
    }
   },
@@ -215,8 +215,8 @@
       515,
       519
      ],
-     "mm": 0.0,
-     "prob": 56
+     "mm": 0.1,
+     "prob": 63
     },
     "2026-12-17": {
      "nivel": 3,
@@ -224,14 +224,14 @@
       515,
       519
      ],
-     "mm": 0.0,
-     "prob": 41
+     "mm": 0.4,
+     "prob": 59
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 31.7,
-     "prob": 94
+     "mm": 15.8,
+     "prob": 92
     }
    }
   },
@@ -249,7 +249,7 @@
       515,
       519
      ],
-     "mm": 0.0,
+     "mm": 0.2,
      "prob": 100
     },
     "2026-12-17": {
@@ -259,12 +259,12 @@
       519
      ],
      "mm": 0.1,
-     "prob": 98
+     "prob": 99
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 1.5,
+     "mm": 0.2,
      "prob": 100
     }
    }
@@ -280,20 +280,20 @@
     "2026-12-16": {
      "nivel": 1,
      "avisos": [],
-     "mm": 24.9,
-     "prob": 100
+     "mm": 10.0,
+     "prob": 88
     },
     "2026-12-17": {
      "nivel": 1,
      "avisos": [],
-     "mm": 51.1,
-     "prob": 96
+     "mm": 30.0,
+     "prob": 92
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 13.5,
-     "prob": 80
+     "mm": 13.2,
+     "prob": 92
     }
    }
   },
@@ -308,22 +308,22 @@
     "2026-12-16": {
      "nivel": 1,
      "avisos": [],
-     "mm": 0.5,
-     "prob": 7
+     "mm": 1.7,
+     "prob": 15
     },
     "2026-12-17": {
      "nivel": 2,
      "avisos": [
       520
      ],
-     "mm": 0.4,
-     "prob": 24
+     "mm": 0.3,
+     "prob": 20
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 2.2,
-     "prob": 33
+     "mm": 1.2,
+     "prob": 20
     }
    }
   },
@@ -341,8 +341,8 @@
       515,
       519
      ],
-     "mm": 5.3,
-     "prob": 96
+     "mm": 7.0,
+     "prob": 95
     },
     "2026-12-17": {
      "nivel": 3,
@@ -350,14 +350,14 @@
       515,
       519
      ],
-     "mm": 11.1,
-     "prob": 100
+     "mm": 7.5,
+     "prob": 98
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
      "mm": 3.0,
-     "prob": 85
+     "prob": 96
     }
    }
   },
@@ -374,22 +374,22 @@
      "avisos": [
       519
      ],
-     "mm": 2.9,
-     "prob": 100
+     "mm": 3.7,
+     "prob": 99
     },
     "2026-12-17": {
      "nivel": 3,
      "avisos": [
       519
      ],
-     "mm": 3.4,
+     "mm": 3.8,
      "prob": 100
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 1.6,
-     "prob": 100
+     "mm": 1.8,
+     "prob": 98
     }
    }
   },
@@ -404,20 +404,20 @@
     "2026-12-16": {
      "nivel": 1,
      "avisos": [],
-     "mm": 1.8,
-     "prob": 99
+     "mm": 1.7,
+     "prob": 87
     },
     "2026-12-17": {
      "nivel": 1,
      "avisos": [],
-     "mm": 1.5,
-     "prob": 98
+     "mm": 1.9,
+     "prob": 90
     },
     "2026-12-18": {
      "nivel": 0,
      "avisos": [],
-     "mm": 0.9,
-     "prob": 29
+     "mm": 0.3,
+     "prob": 42
     }
    }
   }
@@ -464,8 +464,8 @@
   }
  ],
  "quebradas": {
-  "fecha": "2026-12-15",
-  "vigente": false,
+  "fecha": "2026-12-16",
+  "vigente": true,
   "radio_km": 10,
   "ciudades": {
    "tumbes": {
@@ -494,8 +494,8 @@
     "distritos": [],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 2,
+     "4": 5
     }
    },
    "talara": {
@@ -504,8 +504,8 @@
     "distritos": [],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 8,
+     "4": 1
     }
    },
    "paita": {
@@ -589,7 +589,16 @@
     }
    }
   },
-  "textos": {},
+  "textos": {
+   "4": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud extrema en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Reprogramar actividades en áreas expuestas al impacto de activacion de quebradas. Proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   },
+   "3": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Evitar actividades en áreas expuestas al impacto de activacion de quebradas. Recomendar proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   }
+  },
   "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
  },
  "errores": [],
