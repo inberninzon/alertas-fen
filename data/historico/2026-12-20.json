@@ -2,7 +2,7 @@
  "anio": 2026,
  "ultimo_nro": 529,
  "modo": "geoserver",
- "actualizado": "2026-12-20T10:49-05:00",
+ "actualizado": "2026-12-20T12:18-05:00",
  "fechas": [
   "2026-12-20",
   "2026-12-21",
@@ -450,17 +450,19 @@
   }
  ],
  "quebradas": {
-  "fecha": "2026-12-19",
-  "vigente": false,
+  "fecha": "2026-12-20",
+  "vigente": true,
   "radio_km": 10,
   "ciudades": {
    "tumbes": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 2,
+    "cerca": 1,
+    "distritos": [
+     "Corrales"
+    ],
     "provincia": {
-     "2": 0,
-     "3": 0,
+     "2": 11,
+     "3": 4,
      "4": 0
     }
    },
@@ -469,8 +471,8 @@
     "cerca": 0,
     "distritos": [],
     "provincia": {
-     "2": 0,
-     "3": 0,
+     "2": 44,
+     "3": 7,
      "4": 0
     }
    },
@@ -479,18 +481,21 @@
     "cerca": 0,
     "distritos": [],
     "provincia": {
-     "2": 0,
-     "3": 0,
+     "2": 47,
+     "3": 20,
      "4": 0
     }
    },
    "talara": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 2,
+    "cerca": 2,
+    "distritos": [
+     "Lobitos",
+     "Pariñas"
+    ],
     "provincia": {
-     "2": 0,
-     "3": 0,
+     "2": 41,
+     "3": 9,
      "4": 0
     }
    },
@@ -509,7 +514,7 @@
     "cerca": 0,
     "distritos": [],
     "provincia": {
-     "2": 0,
+     "2": 11,
      "3": 0,
      "4": 0
     }
@@ -569,13 +574,26 @@
     "cerca": 0,
     "distritos": [],
     "provincia": {
-     "2": 0,
+     "2": 39,
      "3": 0,
      "4": 0
     }
    }
   },
-  "textos": {},
+  "textos": {
+   "2": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Estar atentos a la información oficial y seguir las instrucciones de las autoridades competentes."
+   },
+   "3": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Evitar actividades en áreas expuestas al impacto de activacion de quebradas. Recomendar proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   },
+   "4": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud extrema en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Reprogramar actividades en áreas expuestas al impacto de activacion de quebradas. Proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   }
+  },
   "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
  },
  "errores": [],
