@@ -2,7 +2,7 @@
  "anio": 2026,
  "ultimo_nro": 529,
  "modo": "geoserver",
- "actualizado": "2026-12-21T14:57-05:00",
+ "actualizado": "2026-12-21T16:03-05:00",
  "fechas": [
   "2026-12-21",
   "2026-12-22",
@@ -43,17 +43,23 @@
      "nivel": 2,
      "avisos": [
       529
-     ]
+     ],
+     "mm": 8.4,
+     "prob": 88
     },
     "2026-12-22": {
      "nivel": 2,
      "avisos": [
       529
-     ]
+     ],
+     "mm": 23.3,
+     "prob": 92
     },
     "2026-12-23": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 2.7,
+     "prob": 94
     }
    }
   },
@@ -67,17 +73,23 @@
    "dias": {
     "2026-12-21": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 0.7,
+     "prob": 37
     },
     "2026-12-22": {
      "nivel": 2,
      "avisos": [
       529
-     ]
+     ],
+     "mm": 20.2,
+     "prob": 99
     },
     "2026-12-23": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 58.8,
+     "prob": 100
     }
    }
   },
@@ -91,17 +103,23 @@
    "dias": {
     "2026-12-21": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 1.6,
+     "prob": 40
     },
     "2026-12-22": {
      "nivel": 2,
      "avisos": [
       529
-     ]
+     ],
+     "mm": 28.9,
+     "prob": 100
     },
     "2026-12-23": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 18.4,
+     "prob": 97
     }
    }
   },
@@ -115,15 +133,21 @@
    "dias": {
     "2026-12-21": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 0.2,
+     "prob": 47
     },
     "2026-12-22": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 12.4,
+     "prob": 97
     },
     "2026-12-23": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 18.6,
+     "prob": 94
     }
    }
   },
@@ -137,15 +161,21 @@
    "dias": {
     "2026-12-21": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 0.0,
+     "prob": 25
     },
     "2026-12-22": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 6.5,
+     "prob": 95
     },
     "2026-12-23": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 18.1,
+     "prob": 96
     }
    }
   },
@@ -159,15 +189,21 @@
    "dias": {
     "2026-12-21": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 0.2,
+     "prob": 33
     },
     "2026-12-22": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 33.2,
+     "prob": 100
     },
     "2026-12-23": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 2.4,
+     "prob": 76
     }
    }
   },
@@ -181,15 +217,21 @@
    "dias": {
     "2026-12-21": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 0.1,
+     "prob": 37
     },
     "2026-12-22": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 0.4,
+     "prob": 79
     },
     "2026-12-23": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 0.3,
+     "prob": 78
     }
    }
   },
@@ -203,15 +245,21 @@
    "dias": {
     "2026-12-21": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 7.7,
+     "prob": 98
     },
     "2026-12-22": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 2.4,
+     "prob": 37
     },
     "2026-12-23": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 13.4,
+     "prob": 90
     }
    }
   },
@@ -225,15 +273,21 @@
    "dias": {
     "2026-12-21": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 0.0,
+     "prob": 2
     },
     "2026-12-22": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 0.2,
+     "prob": 6
     },
     "2026-12-23": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 0.0,
+     "prob": 7
     }
    }
   },
@@ -249,19 +303,25 @@
      "nivel": 2,
      "avisos": [
       529
-     ]
+     ],
+     "mm": 0.2,
+     "prob": 66
     },
     "2026-12-22": {
      "nivel": 2,
      "avisos": [
       529
-     ]
+     ],
+     "mm": 3.3,
+     "prob": 75
     },
     "2026-12-23": {
      "nivel": 3,
      "avisos": [
       529
-     ]
+     ],
+     "mm": 10.6,
+     "prob": 100
     }
    }
   },
@@ -277,19 +337,25 @@
      "nivel": 2,
      "avisos": [
       529
-     ]
+     ],
+     "mm": 1.6,
+     "prob": 75
     },
     "2026-12-22": {
      "nivel": 2,
      "avisos": [
       529
-     ]
+     ],
+     "mm": 2.5,
+     "prob": 100
     },
     "2026-12-23": {
      "nivel": 2,
      "avisos": [
       529
-     ]
+     ],
+     "mm": 1.1,
+     "prob": 100
     }
    }
   },
@@ -305,15 +371,21 @@
      "nivel": 2,
      "avisos": [
       528
-     ]
+     ],
+     "mm": 4.6,
+     "prob": 97
     },
     "2026-12-22": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 5.7,
+     "prob": 78
     },
     "2026-12-23": {
      "nivel": 1,
-     "avisos": []
+     "avisos": [],
+     "mm": 1.4,
+     "prob": 84
     }
    }
   }
@@ -484,8 +556,6 @@
   },
   "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
  },
- "errores": [
-  "Pronóstico en mm no disponible: No se pudo descargar https://api.open-meteo.com/v1/forecast?latitude=-3.5669,-5.1945,-4.9039,-4.5772,-5.0892,-6…: HTTP Error 429: Too Many Requests"
- ],
+ "errores": [],
  "fuente": "https://www.senamhi.gob.pe/?p=aviso-meteorologico"
 }
