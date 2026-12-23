@@ -1,8 +1,8 @@
 {
  "anio": 2026,
- "ultimo_nro": 532,
+ "ultimo_nro": 533,
  "modo": "geoserver",
- "actualizado": "2026-12-22T14:17-05:00",
+ "actualizado": "2026-12-22T21:53-05:00",
  "fechas": [
   "2026-12-22",
   "2026-12-23",
@@ -44,19 +44,21 @@
      "avisos": [
       529
      ],
-     "mm": 22.8,
+     "mm": 32.8,
      "prob": 100
     },
     "2026-12-23": {
      "nivel": 1,
      "avisos": [],
-     "mm": 19.3,
-     "prob": 90
+     "mm": 3.5,
+     "prob": 84
     },
     "2026-12-24": {
-     "nivel": 1,
-     "avisos": [],
-     "mm": 10.4,
+     "nivel": 2,
+     "avisos": [
+      533
+     ],
+     "mm": 3.8,
      "prob": 78
     }
    }
@@ -74,19 +76,21 @@
      "avisos": [
       529
      ],
-     "mm": 22.7,
+     "mm": 15.3,
      "prob": 100
     },
     "2026-12-23": {
      "nivel": 1,
      "avisos": [],
-     "mm": 28.7,
+     "mm": 35.0,
      "prob": 100
     },
     "2026-12-24": {
-     "nivel": 1,
-     "avisos": [],
-     "mm": 27.4,
+     "nivel": 4,
+     "avisos": [
+      533
+     ],
+     "mm": 16.7,
      "prob": 98
     }
    }
@@ -104,20 +108,22 @@
      "avisos": [
       529
      ],
-     "mm": 48.9,
+     "mm": 28.5,
      "prob": 100
     },
     "2026-12-23": {
      "nivel": 1,
      "avisos": [],
-     "mm": 44.1,
-     "prob": 100
+     "mm": 17.8,
+     "prob": 99
     },
     "2026-12-24": {
-     "nivel": 1,
-     "avisos": [],
-     "mm": 18.8,
-     "prob": 100
+     "nivel": 4,
+     "avisos": [
+      533
+     ],
+     "mm": 38.4,
+     "prob": 99
     }
    }
   },
@@ -132,20 +138,22 @@
     "2026-12-22": {
      "nivel": 1,
      "avisos": [],
-     "mm": 30.0,
+     "mm": 26.3,
      "prob": 100
     },
     "2026-12-23": {
      "nivel": 1,
      "avisos": [],
-     "mm": 42.7,
-     "prob": 99
+     "mm": 4.1,
+     "prob": 96
     },
     "2026-12-24": {
-     "nivel": 1,
-     "avisos": [],
-     "mm": 24.7,
-     "prob": 96
+     "nivel": 2,
+     "avisos": [
+      533
+     ],
+     "mm": 2.8,
+     "prob": 90
     }
    }
   },
@@ -160,20 +168,22 @@
     "2026-12-22": {
      "nivel": 1,
      "avisos": [],
-     "mm": 10.0,
-     "prob": 99
+     "mm": 9.7,
+     "prob": 100
     },
     "2026-12-23": {
      "nivel": 1,
      "avisos": [],
-     "mm": 19.6,
+     "mm": 17.0,
      "prob": 100
     },
     "2026-12-24": {
-     "nivel": 1,
-     "avisos": [],
-     "mm": 82.4,
-     "prob": 92
+     "nivel": 2,
+     "avisos": [
+      533
+     ],
+     "mm": 27.5,
+     "prob": 94
     }
    }
   },
@@ -188,20 +198,22 @@
     "2026-12-22": {
      "nivel": 1,
      "avisos": [],
-     "mm": 17.1,
+     "mm": 41.7,
      "prob": 97
     },
     "2026-12-23": {
      "nivel": 1,
      "avisos": [],
-     "mm": 3.9,
-     "prob": 74
+     "mm": 0.2,
+     "prob": 63
     },
     "2026-12-24": {
-     "nivel": 1,
-     "avisos": [],
-     "mm": 15.8,
-     "prob": 100
+     "nivel": 2,
+     "avisos": [
+      533
+     ],
+     "mm": 7.3,
+     "prob": 94
     }
    }
   },
@@ -216,19 +228,21 @@
     "2026-12-22": {
      "nivel": 1,
      "avisos": [],
-     "mm": 1.0,
-     "prob": 96
+     "mm": 0.0,
+     "prob": 94
     },
     "2026-12-23": {
      "nivel": 1,
      "avisos": [],
      "mm": 0.0,
-     "prob": 94
+     "prob": 76
     },
     "2026-12-24": {
-     "nivel": 1,
-     "avisos": [],
-     "mm": 0.6,
+     "nivel": 2,
+     "avisos": [
+      533
+     ],
+     "mm": 0.3,
      "prob": 100
     }
    }
@@ -244,19 +258,19 @@
     "2026-12-22": {
      "nivel": 1,
      "avisos": [],
-     "mm": 2.7,
-     "prob": 37
+     "mm": 0.1,
+     "prob": 27
     },
     "2026-12-23": {
      "nivel": 1,
      "avisos": [],
-     "mm": 27.5,
-     "prob": 84
+     "mm": 9.2,
+     "prob": 86
     },
     "2026-12-24": {
      "nivel": 1,
      "avisos": [],
-     "mm": 58.9,
+     "mm": 55.6,
      "prob": 100
     }
    }
@@ -273,19 +287,19 @@
      "nivel": 1,
      "avisos": [],
      "mm": 0.0,
-     "prob": 2
+     "prob": 6
     },
     "2026-12-23": {
      "nivel": 1,
      "avisos": [],
-     "mm": 0.1,
-     "prob": 22
+     "mm": 0.0,
+     "prob": 8
     },
     "2026-12-24": {
      "nivel": 1,
      "avisos": [],
-     "mm": 1.5,
-     "prob": 43
+     "mm": 1.8,
+     "prob": 49
     }
    }
   },
@@ -302,21 +316,23 @@
      "avisos": [
       529
      ],
-     "mm": 3.1,
-     "prob": 80
+     "mm": 0.1,
+     "prob": 88
     },
     "2026-12-23": {
      "nivel": 3,
      "avisos": [
       529
      ],
-     "mm": 9.4,
+     "mm": 8.3,
      "prob": 100
     },
     "2026-12-24": {
-     "nivel": 1,
-     "avisos": [],
-     "mm": 19.5,
+     "nivel": 3,
+     "avisos": [
+      533
+     ],
+     "mm": 14.9,
      "prob": 100
     }
    }
@@ -334,22 +350,24 @@
      "avisos": [
       529
      ],
-     "mm": 4.2,
-     "prob": 100
+     "mm": 2.0,
+     "prob": 98
     },
     "2026-12-23": {
      "nivel": 2,
      "avisos": [
       529
      ],
-     "mm": 1.1,
-     "prob": 96
+     "mm": 0.8,
+     "prob": 98
     },
     "2026-12-24": {
-     "nivel": 1,
-     "avisos": [],
-     "mm": 2.8,
-     "prob": 100
+     "nivel": 3,
+     "avisos": [
+      533
+     ],
+     "mm": 5.0,
+     "prob": 98
     }
    }
   },
@@ -364,20 +382,20 @@
     "2026-12-22": {
      "nivel": 1,
      "avisos": [],
-     "mm": 4.8,
+     "mm": 3.3,
      "prob": 100
     },
     "2026-12-23": {
      "nivel": 1,
      "avisos": [],
      "mm": 0.9,
-     "prob": 73
+     "prob": 53
     },
     "2026-12-24": {
      "nivel": 1,
      "avisos": [],
-     "mm": 1.9,
-     "prob": 65
+     "mm": 2.2,
+     "prob": 44
     }
    }
   }
@@ -405,6 +423,19 @@
    "emision": "2026-12-21",
    "inicio": "2026-12-23",
    "fin": "2026-12-25",
+   "nivel_max": 4,
+   "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico",
+   "mapas": 3
+  },
+  {
+   "id": "",
+   "anio": 2026,
+   "nro": 533,
+   "titulo": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
+   "estado": "Emitido",
+   "emision": "2026-12-22",
+   "inicio": "2026-12-24",
+   "fin": "2026-12-26",
    "nivel_max": 4,
    "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico",
    "mapas": 3
