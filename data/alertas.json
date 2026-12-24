@@ -2,7 +2,7 @@
  "anio": 2026,
  "ultimo_nro": 534,
  "modo": "geoserver",
- "actualizado": "2026-12-24T12:27-05:00",
+ "actualizado": "2026-12-24T13:43-05:00",
  "fechas": [
   "2026-12-24",
   "2026-12-25",
@@ -446,135 +446,9 @@
    "mapas": 3
   }
  ],
- "quebradas": {
-  "fecha": "2026-12-23",
-  "vigente": false,
-  "radio_km": 10,
-  "ciudades": {
-   "tumbes": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "piura": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "sullana": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "talara": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "paita": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "chiclayo": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "trujillo": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "pataz": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "chimbote": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "huaraz": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "cajamarca": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   },
-   "jaen": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
-    "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
-    }
-   }
-  },
-  "textos": {},
-  "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
- },
- "errores": [],
+ "quebradas": null,
+ "errores": [
+  "Quebradas no disponible: Expecting value: line 1 column 1 (char 0)"
+ ],
  "fuente": "https://www.senamhi.gob.pe/?p=aviso-meteorologico"
 }
