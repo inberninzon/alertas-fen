@@ -2,7 +2,7 @@
  "anio": 2026,
  "ultimo_nro": 540,
  "modo": "geoserver",
- "actualizado": "2026-12-26T11:41-05:00",
+ "actualizado": "2026-12-26T12:43-05:00",
  "fechas": [
   "2026-12-26",
   "2026-12-27",
@@ -469,14 +469,16 @@
   }
  ],
  "quebradas": {
-  "fecha": "2026-12-25",
-  "vigente": false,
+  "fecha": "2026-12-26",
+  "vigente": true,
   "radio_km": 10,
   "ciudades": {
    "tumbes": {
     "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "cerca": 1,
+    "distritos": [
+     "Corrales"
+    ],
     "provincia": {
      "2": 0,
      "3": 0,
@@ -505,8 +507,11 @@
    },
    "talara": {
     "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "cerca": 2,
+    "distritos": [
+     "Lobitos",
+     "Pariñas"
+    ],
     "provincia": {
      "2": 0,
      "3": 0,
@@ -535,8 +540,12 @@
    },
    "trujillo": {
     "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "cerca": 8,
+    "distritos": [
+     "El Porvenir",
+     "Huanchaco",
+     "La Esperanza"
+    ],
     "provincia": {
      "2": 0,
      "3": 0,
@@ -594,7 +603,12 @@
     }
    }
   },
-  "textos": {},
+  "textos": {
+   "0": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Estar atentos a la información oficial y seguir las instrucciones de las autoridades competentes."
+   }
+  },
   "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
  },
  "errores": [],
