@@ -1,8 +1,8 @@
 {
  "anio": 2026,
- "ultimo_nro": 544,
+ "ultimo_nro": 547,
  "modo": "geoserver",
- "actualizado": "2026-12-29T02:01-05:00",
+ "actualizado": "2026-12-29T22:00-05:00",
  "fechas": [
   "2026-12-29",
   "2026-12-30",
@@ -45,24 +45,26 @@
       540,
       541
      ],
-     "mm": 72.4,
+     "mm": 22.8,
      "prob": 100
     },
     "2026-12-30": {
      "nivel": 4,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 23.9,
-     "prob": 100
+     "mm": 18.2,
+     "prob": 97
     },
     "2026-12-31": {
      "nivel": 3,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 6.9,
-     "prob": 91
+     "mm": 32.5,
+     "prob": 100
     }
    }
   },
@@ -80,24 +82,26 @@
       540,
       541
      ],
-     "mm": 55.2,
+     "mm": 44.9,
      "prob": 100
     },
     "2026-12-30": {
      "nivel": 4,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 38.3,
-     "prob": 99
+     "mm": 19.6,
+     "prob": 100
     },
     "2026-12-31": {
      "nivel": 4,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 15.9,
-     "prob": 93
+     "mm": 58.1,
+     "prob": 100
     }
    }
   },
@@ -115,24 +119,26 @@
       540,
       541
      ],
-     "mm": 63.9,
+     "mm": 40.0,
      "prob": 100
     },
     "2026-12-30": {
      "nivel": 4,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 33.6,
-     "prob": 99
+     "mm": 19.0,
+     "prob": 100
     },
     "2026-12-31": {
      "nivel": 4,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 19.3,
-     "prob": 96
+     "mm": 57.2,
+     "prob": 100
     }
    }
   },
@@ -150,24 +156,26 @@
       540,
       541
      ],
-     "mm": 39.5,
-     "prob": 98
+     "mm": 68.6,
+     "prob": 100
     },
     "2026-12-30": {
      "nivel": 4,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 17.0,
-     "prob": 96
+     "mm": 27.1,
+     "prob": 100
     },
     "2026-12-31": {
      "nivel": 3,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 27.2,
-     "prob": 86
+     "mm": 48.6,
+     "prob": 100
     }
    }
   },
@@ -185,24 +193,26 @@
       540,
       541
      ],
-     "mm": 19.0,
+     "mm": 17.3,
      "prob": 100
     },
     "2026-12-30": {
      "nivel": 3,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 26.4,
-     "prob": 100
+     "mm": 8.7,
+     "prob": 99
     },
     "2026-12-31": {
-     "nivel": 3,
+     "nivel": 4,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 18.0,
-     "prob": 88
+     "mm": 34.4,
+     "prob": 100
     }
    }
   },
@@ -220,24 +230,26 @@
       540,
       541
      ],
-     "mm": 15.3,
+     "mm": 3.8,
      "prob": 100
     },
     "2026-12-30": {
-     "nivel": 2,
+     "nivel": 3,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 23.0,
-     "prob": 91
+     "mm": 13.8,
+     "prob": 100
     },
     "2026-12-31": {
      "nivel": 2,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 23.6,
-     "prob": 91
+     "mm": 20.9,
+     "prob": 99
     }
    }
   },
@@ -261,15 +273,18 @@
     "2026-12-30": {
      "nivel": 2,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 3.1,
-     "prob": 99
+     "mm": 1.9,
+     "prob": 100
     },
     "2026-12-31": {
-     "nivel": 1,
-     "avisos": [],
-     "mm": 2.0,
+     "nivel": 2,
+     "avisos": [
+      545
+     ],
+     "mm": 2.5,
      "prob": 100
     }
    }
@@ -285,19 +300,19 @@
     "2026-12-29": {
      "nivel": 1,
      "avisos": [],
-     "mm": 46.1,
+     "mm": 62.9,
      "prob": 100
     },
     "2026-12-30": {
      "nivel": 1,
      "avisos": [],
-     "mm": 16.7,
+     "mm": 36.1,
      "prob": 100
     },
     "2026-12-31": {
      "nivel": 1,
      "avisos": [],
-     "mm": 30.3,
+     "mm": 41.3,
      "prob": 100
     }
    }
@@ -313,22 +328,23 @@
     "2026-12-29": {
      "nivel": 1,
      "avisos": [],
-     "mm": 0.8,
-     "prob": 38
+     "mm": 0.0,
+     "prob": 37
     },
     "2026-12-30": {
      "nivel": 2,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 2.8,
-     "prob": 51
+     "mm": 1.0,
+     "prob": 84
     },
     "2026-12-31": {
      "nivel": 1,
      "avisos": [],
-     "mm": 2.5,
-     "prob": 59
+     "mm": 0.6,
+     "prob": 31
     }
    }
   },
@@ -346,23 +362,25 @@
       540,
       541
      ],
-     "mm": 12.3,
+     "mm": 10.2,
      "prob": 100
     },
     "2026-12-30": {
      "nivel": 3,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 10.9,
+     "mm": 18.3,
      "prob": 100
     },
     "2026-12-31": {
      "nivel": 2,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 10.2,
+     "mm": 15.2,
      "prob": 100
     }
    }
@@ -381,23 +399,25 @@
       540,
       541
      ],
-     "mm": 4.8,
+     "mm": 5.9,
      "prob": 100
     },
     "2026-12-30": {
      "nivel": 3,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 25.8,
-     "prob": 99
+     "mm": 8.2,
+     "prob": 100
     },
     "2026-12-31": {
      "nivel": 3,
      "avisos": [
-      544
+      544,
+      545
      ],
-     "mm": 5.9,
+     "mm": 5.8,
      "prob": 100
     }
    }
@@ -413,20 +433,20 @@
     "2026-12-29": {
      "nivel": 1,
      "avisos": [],
-     "mm": 4.1,
-     "prob": 81
+     "mm": 1.1,
+     "prob": 71
     },
     "2026-12-30": {
      "nivel": 1,
      "avisos": [],
-     "mm": 3.8,
-     "prob": 88
+     "mm": 4.3,
+     "prob": 97
     },
     "2026-12-31": {
      "nivel": 1,
      "avisos": [],
-     "mm": 9.4,
-     "prob": 65
+     "mm": 3.1,
+     "prob": 69
     }
    }
   }
@@ -496,21 +516,36 @@
    "nivel_max": 4,
    "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico",
    "mapas": 3
+  },
+  {
+   "id": "",
+   "anio": 2026,
+   "nro": 545,
+   "titulo": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
+   "estado": "Emitido",
+   "emision": "2026-12-29",
+   "inicio": "2026-12-30",
+   "fin": "2027-01-01",
+   "nivel_max": 4,
+   "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico",
+   "mapas": 3
   }
  ],
  "quebradas": {
-  "fecha": "2026-12-28",
-  "vigente": false,
+  "fecha": "2026-12-29",
+  "vigente": true,
   "radio_km": 10,
   "ciudades": {
    "tumbes": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 4,
+    "cerca": 1,
+    "distritos": [
+     "Corrales"
+    ],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 2,
+     "4": 43
     }
    },
    "piura": {
@@ -519,8 +554,8 @@
     "distritos": [],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 5,
+     "4": 51
     }
    },
    "sullana": {
@@ -529,18 +564,21 @@
     "distritos": [],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 36,
+     "4": 36
     }
    },
    "talara": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 4,
+    "cerca": 2,
+    "distritos": [
+     "Lobitos",
+     "Pariñas"
+    ],
     "provincia": {
      "2": 0,
-     "3": 0,
-     "4": 0
+     "3": 6,
+     "4": 41
     }
    },
    "paita": {
@@ -559,17 +597,21 @@
     "distritos": [],
     "provincia": {
      "2": 0,
-     "3": 0,
+     "3": 1,
      "4": 0
     }
    },
    "trujillo": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 2,
+    "cerca": 8,
+    "distritos": [
+     "El Porvenir",
+     "Huanchaco",
+     "La Esperanza"
+    ],
     "provincia": {
-     "2": 0,
-     "3": 0,
+     "2": 18,
+     "3": 8,
      "4": 0
     }
    },
@@ -588,19 +630,24 @@
     "cerca": 0,
     "distritos": [],
     "provincia": {
-     "2": 0,
-     "3": 0,
+     "2": 3,
+     "3": 13,
      "4": 0
     }
    },
    "huaraz": {
-    "nivel": 0,
-    "cerca": 0,
-    "distritos": [],
+    "nivel": 4,
+    "cerca": 14,
+    "distritos": [
+     "Huaraz",
+     "Independencia",
+     "Jangas",
+     "Tarica"
+    ],
     "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
+     "2": 62,
+     "3": 66,
+     "4": 70
     }
    },
    "cajamarca": {
@@ -618,13 +665,26 @@
     "cerca": 0,
     "distritos": [],
     "provincia": {
-     "2": 0,
-     "3": 0,
-     "4": 0
+     "2": 85,
+     "3": 7,
+     "4": 1
     }
    }
   },
-  "textos": {},
+  "textos": {
+   "3": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Evitar actividades en áreas expuestas al impacto de activacion de quebradas. Recomendar proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   },
+   "4": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud extrema en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Revisar procedimientos de emergencia. Reprogramar actividades en áreas expuestas al impacto de activacion de quebradas. Proteger bienes y viviendas. Estar atentos a la información oficial y seguir instrucciones de las autoridades competentes."
+   },
+   "2": {
+    "descripcion": "Ante el pronóstico de lluvias es probable la activación de quebradas de magnitud moderada en las zonas identificadas o alrededor de las mismas, con posible afectación de la población bajo la influencia de las quebradas.",
+    "recomendacion": "Estar atentos a la información oficial y seguir las instrucciones de las autoridades competentes."
+   }
+  },
   "url": "https://www.senamhi.gob.pe/?p=aviso-activacion-quebrada"
  },
  "errores": [],
