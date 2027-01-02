@@ -1,8 +1,8 @@
 {
  "anio": 2027,
- "ultimo_nro": 2,
+ "ultimo_nro": 3,
  "modo": "geoserver",
- "actualizado": "2027-01-02T12:03-05:00",
+ "actualizado": "2027-01-02T13:19-05:00",
  "fechas": [
   "2027-01-02",
   "2027-01-03",
@@ -52,8 +52,10 @@
      "prob": 94
     },
     "2027-01-04": {
-     "nivel": 0,
-     "avisos": [],
+     "nivel": 4,
+     "avisos": [
+      1
+     ],
      "mm": 60.8,
      "prob": 100
     }
@@ -80,8 +82,10 @@
      "prob": 96
     },
     "2027-01-04": {
-     "nivel": 0,
-     "avisos": [],
+     "nivel": 4,
+     "avisos": [
+      1
+     ],
      "mm": 55.2,
      "prob": 94
     }
@@ -108,8 +112,10 @@
      "prob": 100
     },
     "2027-01-04": {
-     "nivel": 0,
-     "avisos": [],
+     "nivel": 4,
+     "avisos": [
+      1
+     ],
      "mm": 64.4,
      "prob": 98
     }
@@ -136,8 +142,10 @@
      "prob": 88
     },
     "2027-01-04": {
-     "nivel": 0,
-     "avisos": [],
+     "nivel": 4,
+     "avisos": [
+      1
+     ],
      "mm": 42.2,
      "prob": 92
     }
@@ -164,8 +172,10 @@
      "prob": 86
     },
     "2027-01-04": {
-     "nivel": 0,
-     "avisos": [],
+     "nivel": 3,
+     "avisos": [
+      1
+     ],
      "mm": 38.7,
      "prob": 90
     }
@@ -192,8 +202,10 @@
      "prob": 94
     },
     "2027-01-04": {
-     "nivel": 0,
-     "avisos": [],
+     "nivel": 3,
+     "avisos": [
+      1
+     ],
      "mm": 13.5,
      "prob": 100
     }
@@ -220,8 +232,10 @@
      "prob": 100
     },
     "2027-01-04": {
-     "nivel": 0,
-     "avisos": [],
+     "nivel": 3,
+     "avisos": [
+      1
+     ],
      "mm": 11.5,
      "prob": 100
     }
@@ -248,7 +262,7 @@
      "prob": 100
     },
     "2027-01-04": {
-     "nivel": 0,
+     "nivel": 1,
      "avisos": [],
      "mm": 51.4,
      "prob": 100
@@ -276,8 +290,10 @@
      "prob": 59
     },
     "2027-01-04": {
-     "nivel": 0,
-     "avisos": [],
+     "nivel": 2,
+     "avisos": [
+      1
+     ],
      "mm": 1.0,
      "prob": 47
     }
@@ -304,8 +320,10 @@
      "prob": 100
     },
     "2027-01-04": {
-     "nivel": 0,
-     "avisos": [],
+     "nivel": 3,
+     "avisos": [
+      1
+     ],
      "mm": 17.9,
      "prob": 100
     }
@@ -332,8 +350,10 @@
      "prob": 100
     },
     "2027-01-04": {
-     "nivel": 0,
-     "avisos": [],
+     "nivel": 4,
+     "avisos": [
+      1
+     ],
      "mm": 22.3,
      "prob": 100
     }
@@ -360,7 +380,7 @@
      "prob": 76
     },
     "2027-01-04": {
-     "nivel": 0,
+     "nivel": 1,
      "avisos": [],
      "mm": 3.3,
      "prob": 86
@@ -372,11 +392,11 @@
   {
    "id": "",
    "anio": 2027,
-   "nro": 2,
+   "nro": 1,
    "titulo": "PRECIPITACIONES EN LA COSTA NORTE Y SIERRA",
    "estado": "Emitido",
    "emision": "2027-01-02",
-   "inicio": "2027-01-05",
+   "inicio": "2027-01-04",
    "fin": "2027-01-05",
    "nivel_max": 4,
    "url": "https://www.senamhi.gob.pe/?p=aviso-meteorologico",
